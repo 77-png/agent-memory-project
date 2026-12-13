@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cost-Efficient and Constraint-Aware Experience Memory for LLM Agents},
+pdfauthor={Jingqi Xu},
+pdfsubject={HKUST MSBD6910 Independent Project on evidence-grounded agent memory},
+pdfkeywords={CSEM, PACE, agent memory, experience transfer, task contracts, resource efficiency}}
+\input{tables/scope}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.68}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\newcommand{\plot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.44\textheight,keepaspectratio]{figures/figure#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\prefixplot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{figures/#1.png}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\datatable}[3]{\begin{table}[htbp]\centering\small\caption{#2}\label{#3}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/#1}}\end{table}}
+\title{Cost-Efficient and Constraint-Aware Experience Memory for LLM Agents}
+\author{Jingqi Xu\\MSc in Big Data Technology, HKUST\\MSBD6910 Independent Project\\Supervisor: Prof.\ Kai Chen}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Language agents can draw on experience to reduce repeated exploration, but task similarity alone cannot establish that a remembered procedure is applicable. We develop Constraint-aware Structured Experience Memory (Original CSEM), an evidence-grounded structured representation with contract-aware compatibility verification and complete-unit context budgeting. Progress-Aware Contract-grounded Experience Memory (PACE) extends this design with progress-aware retrieval across strategy, segment and trajectory scopes. We evaluate 1,000 formal method--task attempts across ALFWorld, AppWorld, ScienceWorld and WebShop-Synthetic. In the three environments with observed successes, CSEM achieves 1.28--10.54 times the observed successes per modeled dollar of Trajectory and 1.78--3.48 times that of ReasoningBank-Adapted. These system-configuration comparisons cannot isolate the causal contribution of memory. Simpler strategies and No Memory remain competitive, with No Memory alone on the WebShop success--cost frontier. A separate gate intervention demonstrates conflict suppression, while PACE Lite increases memory exposure without establishing a reliable success-rate gain. These findings distinguish verifiable applicability from demonstrated utility and identify resource-aware reuse as a task-dependent design choice.
+\end{abstract}
+
+\section{Introduction}
+An interactive language agent chooses actions from observations rather than from a complete description of the environment. Its recent history may reveal, for example, that an item has been picked up, that an appliance is available, or that a previous command did not change the world. Experience from another task may provide a useful recipe, but the source and target can differ in the required transformation, object count, placement relation, or tool. In a long-horizon episode, a plausible historical procedure can consume many prompt tokens before it becomes clear that the agent cannot apply it.
+
+The project treats cross-task memory as a controlled information flow. A source episode contributes public evidence for a procedure. The target task supplies an independent applicability contract. Their comparison determines whether a complete memory unit can be retained in context. This exposes three different questions that a success rate cannot resolve on its own: whether a memory formed, whether it was suitable for the current task, and whether it was actually transmitted. Even a suitable transmitted unit may be ignored by the actor.
+
+\paragraph{RQ1: Cost efficiency.} Can a structured, constraint-aware memory system retain competitive performance while reducing billed tokens and modeled cost relative to alternative memory systems? We distinguish total cost, tokens, and cost per observed success. A cheap method that rarely advances to evaluation may have poor operational utility despite a low bill.
+
+\paragraph{RQ2: Constraint awareness.} Can evidence-grounded formation and contract-based gating suppress incompatible transfer while retaining compatible reuse? We test this through a controlled gate intervention, paired transfer cases, and request-level transport records where available.
+
+\paragraph{RQ3: Generalization and limitations.} How do the observed trade-offs vary across native environments, memory budgets, and actor configurations? The evaluation treats benchmarks as distinct protocols and maintains explicit boundaries between formal streams, exposed development tasks, and recorded integration fixtures.
+
+The gap studied here is how to justify transfer of a particular procedure while preserving an auditable relationship between its source evidence, current applicability and actual exposure. The work makes four contributions.
+\begin{enumerate}
+\item \textbf{Evidence-grounded experience representation.} We link structured procedural units to source events and rule-specific support checks (Section~\ref{sec:method}).
+\item \textbf{Contract-aware memory transfer.} We compare partial public contracts, record three-valued compatibility and pack complete, role-adapted units (Section~\ref{sec:method}).
+\item \textbf{Progress-aware multi-granularity retrieval.} We design PACE's scope-specific verification and isolate progress-triggered re-querying against Static (Sections~\ref{sec:method} and \ref{sec:ablation}).
+\item \textbf{Multi-benchmark resource--performance analysis.} We evaluate matched outcomes, costs and request-level evidence where available (Section~\ref{sec:results}).
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Interaction and learning from feedback.} ReAct interleaves language reasoning and actions to ground plans in environmental feedback \cite{react}. Reflexion stores verbal reflections derived from trial feedback \cite{reflexion}. Agent Workflow Memory extracts reusable workflows for later interaction \cite{awm}. ExpeL combines distilled insights with retrieval of previous trajectories \cite{expel}. These approaches motivate the separation between replayable behavior and compressed procedural guidance.
+
+\paragraph{Trajectory and reasoning memories.} Synapse represents past episodes as state--action exemplars and retrieves relevant examples for in-context prompting \cite{synapse}. The local Trajectory baseline uses the same broad paradigm in a project-specific implementation with deterministic word-hash embeddings and complete-example packing. ReasoningBank extracts reusable reasoning items from successful and failed attempts, retrieves them by semantic similarity, and also describes memory-aware test-time scaling (MaTTS) \cite{reasoningbank}. The adapted baseline here preserves judgment, extraction and retrieval but omits MaTTS. Its BGE-M3 binding, budgets, and native task interfaces are part of this project's protocol.
+
+\paragraph{Applicability and representation.} Semantic similarity is a useful retrieval prior. It does not imply that a plan's preconditions, tool, or desired endpoint remain valid. Task-conditioned memory adaptation, including MATE, also addresses this distinction by choosing execution-oriented representations \cite{mate}. CSEM focuses on auditable evidence and contract decisions before injection. PACE evaluates an incremental intervention within the same verified representation family: whether re-querying after public progress changes adds value beyond task-start selection. The experiments support claims about these particular implementations and mechanisms.
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{Research designs compared along the memory lifecycle. Entries summarize documented mechanisms rather than exhaustively listing features.}\label{tab:related}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{.135\linewidth}p{.15\linewidth}p{.15\linewidth}p{.15\linewidth}p{.155\linewidth}p{.14\linewidth}@{}}
+\toprule Approach & Representation & Grounding & Compatibility & Adaptation & Controls\\\midrule
+AWM \cite{awm} & Abstract workflows & Repeated task routines & Workflow selection & Offline and online induction & Workflow abstraction\\
+ExpeL \cite{expel} & Insights and trajectories & Success/failure experience & Similar prior experiences for prompting & Insight induction and updates & Retrieved examples and distilled rules\\
+Synapse \cite{synapse} & Abstracted trajectories & Prior demonstrated actions & Embedding similarity & Query-conditioned examples & State abstraction\\
+ReasoningBank \cite{reasoningbank} & Reasoning items & Proxy success/failure trajectories & Semantic retrieval & Online induction; MaTTS as an extension & Retrieved memory count\\
+MATE \cite{mate} & Execution-oriented transitions & Condition, action and effect & Verified action normalization & Post-retrieval task-conditioned representation & Fixed token budget\\
+CSEM / PACE & Evidence-linked units & Public source witnesses & Three-valued public contract & Role rebinding; PACE progress-triggered routing & Complete units under budget\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{methodology}
+
+\section{Experimental Setup}
+\begin{table}[htbp]\centering\small
+\caption{Benchmark and evaluation settings. Each formal arm targets 50 tasks.}\label{tab:setup}
+\begin{tabular}{p{.19\linewidth}p{.38\linewidth}p{.34\linewidth}}\toprule
+Benchmark & Selection and interaction & Official outcome\\\midrule
+ALFWorld \cite{alfworld} & Standard50, 25 placement and 25 state-transformation tasks; seven arms. Exposure labels retained & Native evaluator; exact admissible actions; fixed order per arm\\
+AppWorld \cite{appworld} & Historical information-oriented 50-task stream; five arms & Native task evaluation after application interaction\\
+ScienceWorld \cite{scienceworld} & 50 conductivity variations per arm; three arms & Native score-based criterion, with unfinished episodes retaining Null\\
+WebShop-Synthetic & Frozen 50 synthetic goals over the 1K catalogue. Five complete arms & Native terminal reward; full match at reward 1\\\bottomrule
+\end{tabular}
+\end{table}
+The principal comparisons reuse the frozen final streams, with a separate empty bank per method and fixed order within each benchmark. A task attempt is one method's exposure to one task. ALFWorld, AppWorld and ScienceWorld contribute 350, 250 and 150 attempts, respectively. These are arm-level counts, not unique tasks pooled across environments. ALFWorld Standard50 is an exposed benchmark stream rather than a hidden, untouched test. AppWorld uses the historical audited task flow rather than either tuning pilot. ScienceWorld evaluation covers conductivity, not all task families. The WebShop protocol uses a small catalog and synthetic goals, and its external exposure has not been certified. The four benchmarks contribute 200 benchmark task slots and 1,000 formal method--task attempts, with 80,044,520 remote tokens and USD 13.435291836 modeled cost.
+
+\subsection{Actor, baselines and resource controls}
+The ALFWorld Standard50 actor is the frozen DeepSeek Flash ReAct binding, with a public action interface, 64 steps and calls, 512 output tokens, and modeled USD 0.05 per-task Actor cap. Its 4,000-token slot bounds memory, not total context. The independent ReasoningBank arm allocates an additional USD 0.02 per task and uses Judge/Extractor ceilings of 2,048 tokens. Case-specific termination and the ordered single-attempt protocol are audited in their manifests. In the later ALFWorld streams, an explicitly settled length termination can remain a task-level Null when World closure, rollback, and no action submission are all verified. Execution order and calendar times differ across arms.
+
+AppWorld and ScienceWorld retain benchmark-specific actor and evaluator bindings, native interfaces, and protocol-specific resource accounting. AppWorld interacts with public app APIs and code execution. ScienceWorld uses its action interface and native score. A change in model configuration in a capability probe is a separate contract. The WebShop formal candidate uses DeepSeek Flash with thinking disabled, a 20-step cap, a 512-token actor response limit and a 4,000-token memory slot.
+
+\begin{table}[htbp]\centering\small
+\caption{Baseline and method comparison.}\label{tab:methods}
+\begin{tabular}{p{.21\linewidth}p{.70\linewidth}}\toprule
+Method & Memory behavior\\\midrule
+No Memory & Same benchmark actor with empty cross-task context.\\
+Basic Strategy & Local lightweight text strategy reuse under the corresponding runner binding.\\
+Trajectory & Public episodes as exemplars, project-specific ranking and whole-unit budget.\\
+ReasoningBank & Proxy Judge, conditional extraction, BGE-M3 similarity and adapted top-entry retrieval; no MaTTS.\\
+Original CSEM & Grounded rule and provenance, partial task contract, compatibility checks and complete-unit packing.\\
+PACE Static / Lite & ALFWorld multi-granularity reuse; task-start routing versus additional progress-triggered selection.\\\bottomrule
+\end{tabular}
+\end{table}
+
+The shared endpoint is DeepSeek Flash \cite{deepseekdoc}; the ALFWorld and ScienceWorld manifests additionally record the V4.1-Flash-1017 version string. An API alias does not imply identical remote execution across calendar dates. The ALFWorld Actor uses temperature zero and disabled thinking. AppWorld's historical contract specifies up to 24 ReAct rounds and generator calls, 24,000 input and 2,048 output tokens, a 4,000-token memory slot, USD 0.08 execution and USD 0.02 memory allowances per task. ScienceWorld uses the disabled-thinking, disabled-tool-calling binding, with 40 steps and calls, 512 output tokens, a 4,000-token memory slot, and USD 0.50 per task. Its randomized native variation protocol pairs task identities without claiming equality of initial world states. Official success is based on native score at least 100 where evaluated. WebShop's complete protocol retains a 20-step Actor, 512 output tokens, 4,000 memory tokens, and USD 0.05 shared per-task allowance; Judge and Extractor can each generate up to 2,048 output tokens.
+
+Basic Strategy selects task-appropriate compact reusable advice using the relevant benchmark adapter. Trajectory appends actor-visible examples when the evidence and resource checks allow; its ALFWorld implementation selects the highest-similarity complete example using a 512-dimensional word hash. The ReasoningBank adaptation first applies the source Judge, then extracts one to three schema-validated items, appends under a byte budget and retrieves with dense local BGE-M3 \cite{bge}. The ALFWorld route ranks source-goal embeddings with cosine and selects the top entry; multiple complete items may be rendered from that entry. The label denotes an adaptation rather than a rerun of the full published MaTTS configuration. CSEM and PACE use local formation and compatibility logic in the reported ALFWorld streams.
+
+\subsection{Outcomes and resource metrics}
+An official Null means evaluation was unavailable. It is retained in the source and tables. For operational performance define $S_k=\mathbb{1}(Y_k=1)$, $\widehat p=n^{-1}\sum S_k$, and coverage $n^{-1}\sum\mathbb{1}(Y_k\ne\emptyset)$. Thus a missing evaluation reduces observed success on the full attempt denominator but remains distinct from an official failure. The area under the learning curve (AULC) is the mean of the cumulative observed success proportions, $n^{-1}\sum_{j=1}^n j^{-1}\sum_{k\le j} S_k$. In an online task stream this reflects order and early outcomes as well as later adaptation.
+
+Billed tokens sum remote input and output, including memory Judge and Extractor calls when present. A memory unit transmitted repeatedly contributes to billed actor input on each request. Local embedding runtime and bank storage are separate resources, not remote tokens. USD is a modeled local settlement under the run's own price and caching rules. It does not represent a provider invoice. Let $s$ be observed successes, $C$ the local cost, and $T$ remote tokens. We report $s/C$, $10^6s/T$, and $C/s$ where defined. $C/s$ is undefined with zero successes. For WebShop, report both mean scored reward and all-attempt observed reward. For the latter, unscored attempts contribute zero to the operational numerator while their official rewards remain Null. Reward per USD divides the sum of observed rewards by the cost of all attempts. The paired analysis compares matched task identities, uses archived exact McNemar contrasts and confidence intervals, and reports Holm-adjusted results where the frozen analysis provides them. One task order and shared online history limit exchangeability.
+\FloatBarrier
+
+\section{Main Results}\label{sec:results}
+\datatable{main}{Performance by benchmark. Success is official True or exact reward 1. Scored non-success includes WebShop partial and zero rewards. Unscored is official Null.}{tab:main}
+\plot{3}{Observed success across benchmark-specific protocols. Cross-panel values are descriptive.}{fig:cross}
+\plot{10}{Original CSEM successes per modeled USD relative to Trajectory and ReasoningBank. ScienceWorld is omitted because the ratio is undefined at zero successes for all methods.}{fig:ratios}
+The CSEM-to-Trajectory and CSEM-to-ReasoningBank ratios are respectively 2.01 and 1.78 on ALFWorld, 1.28 and 3.48 on AppWorld, and 10.54 and 2.43 on WebShop. These are ratios of observed success counts to protocol-specific ledger costs. The large WebShop contrast with Trajectory reflects both its low exact-success numerator and its high input-token cost. No Memory and Basic Strategy have higher successes per dollar than CSEM on WebShop. The ratio does not control for missing evaluations or establish a causal memory effect.
+\subsection{ALFWorld}
+ReasoningBank-Adapted-2048 leads observed success (33/50) and AULC (0.6585), followed by Trajectory (32/50, 0.6171). Original CSEM reaches 25/50, as does PACE Lite, while Static reaches 27/50. Coverage differs markedly: 60\% for Original, 74\% for Trajectory and 78\% for ReasoningBank. This matters because several comparisons change after restricting attention to jointly evaluated episodes. In particular, Trajectory beats Original by 7 observed successes across all 50 tasks, yet each wins only one of the discordant pairs among 25 jointly evaluated tasks.
+
+At USD 0.222350, Original costs less than any other memory-enabled ALFWorld arm. Its 112.4 observed successes per modeled dollar are the highest among those arms. No Memory achieves 116.3, with one additional observed success and nearly the same cost. The first result is a favorable resource point for structured memory; the second limits the practical case for memory on this particular task mix. ReasoningBank and Trajectory offer higher observed performance at higher costs. Inference identifies no all-attempt contrast that survives the frozen Holm correction; the Pareto frontier is descriptive.
+
+\subsection{AppWorld}
+Basic Strategy achieves 21/50 (42\%), Original 18/50 (36\%), and No Memory 16/50 (32\%). Original has the smallest remote-token total (4.405 million) and modeled cost (USD 1.436). Basic achieves a slightly better cost per observed success. Original's archived formal stream records no verified memory injection, so neither the relative score nor the lower bill is attributable to transferred CSEM content. Baseline ReasoningBank writes nine entries and has verified memory sends on 47 tasks, alongside only 13 official evaluations. Unequal coverage and task budget truncation matter substantially for its observed outcome. Basic versus ReasoningBank has an archived Holm-adjusted $p=0.00275$ on the operational endpoint; this does not identify an efficacy difference among comparably evaluated tasks.
+
+\subsection{ScienceWorld}
+All three arms have 0/50 observed successes. Coverage is 36\%, 38\% and 42\% for No Memory, Basic Strategy and Original CSEM. CSEM uses the fewest tokens and lowest modeled USD, but cost per success is undefined for every arm. No CSEM formation or injection was verified. This stream characterizes an execution and memory-activation bottleneck on conductivity tasks. A cheaper failed run is not evidence of successful transfer.
+
+\subsection{WebShop-Synthetic}
+The separate complete run contains 250 attempts on the same 50 ordered synthetic goals per arm. Its bank and ledger are independent of the earlier stopped run. All Worlds closed, checkpoints were verified, and requests were settled. The local catalogue contains 1K products and external exposure is uncertified. This task set differs from the original human-goal WebShop benchmark \cite{webshop}.
+
+No Memory and Basic Strategy each produce 18 exact successes (36\%), followed by Original CSEM (11/50), ReasoningBank (10/50), and Trajectory (5/50). No Memory costs USD 0.1167594 and is the sole nondominated method on the observed success--cost frontier. Coverage ranges from 18\% to 50\%; CSEM evaluates 15/50 with 35 official Nulls. CSEM's all-attempt mean observed reward is 0.256 against 0.447 for No Memory. The paired difference favoring No Memory is 0.191 (95\% interval [0.089, 0.303], Holm-adjusted sign-flip $p=0.0078$). For exact success, the No Memory versus CSEM difference is 14 percentage points, with Holm-adjusted McNemar $p=0.327$. Fifteen tasks have official scores in both arms. The exact-success statement applies to this contrast: the archive does detect No Memory and Basic Strategy versus Trajectory after correction.
+\datatable{webshop}{WebShop reward and efficiency. Mean scored reward is conditional on evaluation. Mean observed reward uses all attempts and retains official Null in the source.}{tab:webreward}
+
+CSEM formed 15 candidates and retained one procedural strategy. The bound update filters additions by equality of rule, canonical applicability and text; under this exact key, 14 candidates did not add a new record. The verifier returned Compatible on 48 tasks, with two empty candidate sets and no observed Conflict or Unknown gate decisions. The packed context hash matches 780 of 804 Actor requests across 48 tasks. ReasoningBank retained its 262,144-byte capacity and rejected 24 candidate writes with byte-identical rollback. The revised protocol keeps the evaluated episode and continues after a verified typed capacity rejection. This is a protocol difference from the interrupted run, not a new method variant. The completed run uses 5,033,884 billed remote tokens and USD 1.5496950 modeled cost.
+
+\plot{11}{Complete WebShop-Synthetic run. Left: all-attempt observed reward. Right: cumulative exact success in the common fixed task order, shown descriptively. Each arm contains 50 attempts.}{fig:webfinal}
+\subsection{Cross-benchmark efficiency and Pareto analysis}
+\datatable{efficiency}{Resource efficiency. M tokens denotes millions of remote tokens. A dash marks undefined cost per success.}{tab:eff}
+\plot{4}{Success--cost Pareto frontier within each benchmark. Markers show all methods; the dashed line joins nondominated operating points.}{fig:pareto}
+\plot{5}{Observed successes per modeled local USD. The ScienceWorld zero-success arms contribute zero successes per USD.}{fig:dollar}
+A method is dominated when another within the same protocol yields at least as many observed successes with no greater cost and strictly improves one of these dimensions. Original CSEM is on the formal ALFWorld and AppWorld descriptive frontiers. In ScienceWorld the least expensive arm is trivially on this frontier because all methods tie at a zero numerator. Token and monetary ranks can differ because input/output pricing, cached input and metered memory roles differ. On ALFWorld, Trajectory has substantial repeated prompt overhead; ReasoningBank includes extra remote memory computation. Original CSEM avoids both costs in its local formation and verification path. Different domain contracts and execution windows prevent a defensible pooled rank.
+
+\plot{6}{Observed successes in the exposed 256-token development study. The comparison holds the memory allowance fixed across methods.}{fig:tokens}
+\plot{7}{Cumulative observed success on the fixed ALFWorld Standard50 order. Early outcomes contribute strongly to AULC.}{fig:learning}
+\FloatBarrier
+
+\section{Ablation Studies and Mechanism Analysis}\label{sec:ablation}
+\datatable{ablation}{Frozen gate, low-token and progress-aware comparisons. Development rows and formal rows have different denominators.}{tab:abl}
+\subsection{Gate intervention}
+The ALFWorld development gate ablation used the same 30-task sequence for Full and gate-off. The completed-result records contain 16 Compatible and 12 Conflict candidates in each arm. Full admits zero recorded conflicts; gate-off admits 12. Observed successes are 15 versus 18, with two-sided exact McNemar $p=0.375$ and a 95\% paired interval of $[-3.8,23.0]$ percentage points for gate-off minus Full. The gate mechanism therefore has a direct behavioral effect on admission, while the intervention leaves the task-success effect inconclusive. Some successful episodes had bypassed content, which cautions against interpreting every logged mismatch as a cause of failure.
+
+\subsection{Compatible versus conflicting transfer}
+Four targeted source--recipient pairs provide complementary transport evidence. Original CSEM blocked clean-to-cool whole-strategy transfer and sent a compatible clean strategy rebound to the current destination in the destination-change pair. PACE Lite recovered applicable local guidance in some cases where the complete source procedure was incompatible. Trajectory and adapted ReasoningBank exposed recipients to more contextual mismatches in this selected diagnostic sample. Compatible and conflicting content can appear in the same transmitted block. Therefore the plotted counts are episode-level incidences, not mutually exclusive categories. One recipient succeeded under Original and one under PACE Lite. Neither that contrast nor action alignment establishes that a rejected example would have caused a failure.
+\plot{8}{Compatible and conflicting content seen in actual transport across four deliberately selected recipient episodes per method. Counts can overlap.}{fig:transfer}
+
+\subsection{Low-token budget and PACE}
+\datatable{low_budget}{Exposed 256-token development comparison. Remote totals include metered Judge and Extractor calls, but exclude local embeddings. Memory sends count actual Actor requests with nonempty memory.}{tab:lowbudget}
+The exposed 256-token comparison holds the memory slot fixed for four methods over eight tasks per method. Original CSEM reaches 6/8 and records 102 memory-bearing sends. Trajectory reaches 5/8 with zero activation in the recorded slot because its whole units did not fit. This demonstrates a representation-level budget trade-off: 102 sends carry whole CSEM units even though the tested Trajectory implementation cannot fit a whole example. It tests feasibility of the representation and packer at one budget, not a statistically reliable advantage over the other methods. It also shows why raw success differences cannot be assigned to memory when one method sends no memory and still solves tasks. Larger examples may contain valuable action context, but an all-or-nothing packer makes that context unavailable at small budgets.
+
+In the formal matched PACE comparison, Lite sends memory on 35 tasks and 150 requests versus 5 tasks and 40 requests for Static. Lite uses 8.7\% fewer actor tokens and 8.1\% less local settlement. It achieves 25/50 versus 27/50 and has longer total wall time. The all-attempt paired difference is $-4$ points, with descriptive 95\% interval $[-16,+8]$ and Holm $p=1$. Dynamic selection is useful as an observable mechanism, and its measured cost depends on both rechecks and what the actor does after receiving them. Here the variants have similar USD per observed success, and the experiment does not establish a performance improvement from dynamic retrieval.
+\plot{9}{PACE Static versus Lite. More memory-bearing sends coexisted with a lower total bill and two fewer observed successes.}{fig:ablate}
+
+\subsection{Formation, retrieval and injection}
+\datatable{memory}{ALFWorld memory counters. Asterisks mark method-specific units. A dash indicates an unavailable comparable counter; PACE transport counts are reported directly.}{tab:memory}
+Formation, storage and transport describe separate stages. The ReasoningBank adapter stores entries containing multiple strategy items, whereas Original CSEM generally counts structured units. Some records preserve only accepted candidates and some failed tasks omit retrieval detail. In ALFWorld the final ReasoningBank stream verifies 38 writes and 980 nonempty Actor requests across 46 tasks. Original CSEM's result rows record packing on 23 tasks, without full request bodies to verify transmission independently. PACE records actual memory-bearing sends, whereas its generic packing counters are not populated consistently. The table should not be read as a comparison of equal semantic units.
+
+\datatable{activation}{Original CSEM activation across environments. Packing counts tasks, whereas verified transport counts Actor requests where available. A dash denotes unavailable evidence.}{tab:activation}
+Packing records document preparation of memory. Transport records establish exposure. In ALFWorld, the original request bodies are unavailable; in AppWorld there are no verified CSEM memory-bearing sends. The observed counts are separate from any estimate of benefit.
+\paragraph{Observed conflict case.} In M21 operation-conflict pair 3, a cleaning-source unit was considered for cooling a potato to a dining-table destination. The verifier logged conflicting required state, operation, tool type and action order for unit \texttt{sr\_26bdd1a91aed5962da118867}, marked it rejected and rendered no text. This result demonstrates the gate boundary under the specific public contracts. It does not estimate a task-success effect.
+
+\paragraph{Observed WebShop formation and exposure.} At task position 2 (goal 2376), Original formed and added \texttt{sr\_78f991a48be3381a5c4ef77a}. The stored guidance directs the Actor to read current source state before mutation and derive affected items from current observations. Applicability metadata records the mutation class and WebShop tool. Retrieval on later tasks produces a serialized context with that unit, and request hashes match the recorded nonempty context. This is affirmative formation and transport evidence. It supports the separate question of whether the repeated, generic instruction contributes useful new information at a particular decision point.
+
+\subsection{Actor failures and competence probes}
+\datatable{failure}{ScienceWorld terminal and nonterminal failure counts in the formal attempts.}{tab:fail}
+Most ScienceWorld Null outcomes arise when the actor reaches a step limit. Repetition and incomplete measurement indicate a bottleneck upstream of reusable experience formation. Separate capability probes changed the actor configuration but did not produce an official success on their small task sets. These were diagnostic comparisons and cannot estimate a generalized actor improvement. In ALFWorld, Trajectory's advantage over Original is concentrated in heating (5/7 versus 0/7). Of the 12 Trajectory-only successes, 11 coincide with an inadmissible action for Original. Several successful trajectories used context from a different operation, and the incomplete prompt history precludes identifying an action caused by memory.
+
+\FloatBarrier
+\section{Limitations and Discussion}
+\paragraph{Coverage and causal attribution.} Operational success answers whether the system produced a verified success within the contract. When an evaluator is unavailable, the remaining data cannot identify the would-be official result. Joint-evaluation sensitivity analysis retains precision about observability but conditions on a selected subset. Neither comparison isolates the causal effect of memory. Request-level evidence verifies exposure. Action alignment establishes a stronger behavioral association. Causal contribution would require a controlled counterfactual or a credible randomization of memory under matched environment state.
+
+\paragraph{Protocol heterogeneity.} The actor, task interface, input length, evaluation function and ledger differ across benchmarks. Even within ALFWorld the seven arms span execution windows and termination-policy revisions. The updated explicit-length rule does not create a visible difference in the five final core arms, but a common realized outcome differs conceptually from a common prospective rule. A single ordered online stream shares history among episodes and limits interpretation of bootstrap and McNemar summaries. No external exposure audit can certify what a remote model encountered during training.
+
+\paragraph{Safety and selectivity.} A gate can reject a contradictory trajectory while retaining a verified local episode, as PACE demonstrates. Under weak or unresolved evidence, conservatism reduces activation and may reject useful ideas. Original CSEM's strength is an auditable boundary, with a cost in coverage of useful experience. Compatibility does not ensure that a particular prompt will be interpreted correctly by the actor. Memory activation is limited if the agent is unable to reach task states with informative feedback.
+
+\paragraph{One WebShop strategy and repeated transmission.} The surviving WebShop procedure is generic. It may add little information once the actor has already read product details, and static repetition may consume tokens after it ceases to be useful. Both are hypotheses. Transport hashes establish exposure and do not show whether the actor followed, ignored, or was distracted by the instruction. A fixed matched-state comparison of no exposure, task-start-only exposure and repeated exposure could distinguish these explanations. PACE evaluates progress-aware retrieval on ALFWorld only. Its result does not establish a remedy for WebShop. The absence of Conflict in the WebShop run also means that its strong activation is not direct evidence of conflict rejection there; the gate intervention and selected conflicting cases provide that evidence.
+\paragraph{Resources and reporting.} The ledger quantifies remote modeled cost rather than supplier invoices, energy or full operational burden. Local search, serialization, embeddings and dynamic verification are additional costs. ReasoningBank has extra model calls, while PACE has local verification and optional re-querying. Reported token totals include remote memory calls but exclude local embedding tokens. A lower USD figure reflects pricing and cached input as well as task efficiency. Native acceptance and logged successful closes improve auditability but do not estimate performance across real deployments.
+
+\section{Conclusion}
+Original CSEM makes experience reuse auditable by connecting procedural units to public evidence, separating compatibility from ranking, and packing complete units within a budget. Across ALFWorld, AppWorld and WebShop-Synthetic, it yields higher observed successes per modeled dollar than Trajectory and ReasoningBank-Adapted. No Memory and Basic Strategy can be better operating points.
+
+The gate intervention shows conflict suppression. The 256-token comparison shows that structured units can remain active when complete trajectories do not fit. On WebShop one Compatible strategy reached most Actor requests, while No Memory obtained higher mean observed reward and remained the only nondominated success--cost point. Applicability alone cannot determine utility. AppWorld's efficiency result coexists with insufficient evidence of actual injection; ScienceWorld's zero success and absent formation expose an Actor bottleneck. PACE shows that progress-aware selection can change exposure and cost in ALFWorld without establishing a reliable success-rate gain.
+
+Future work should rank verified content by estimated utility, adapt injection frequency to progress and information novelty, and vary exposure under controlled matched public states. An independent evaluation should measure local actions and official outcomes under fixed Actor, evaluator and resource conditions.
+\FloatBarrier
+\bibliographystyle{plain}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Complete results and paired inference}
+Tables~\ref{tab:main} and \ref{tab:eff} report every method included in the formal totals. The accompanying machine-readable tables preserve the unrounded values, full paired contrasts and benchmark-specific null definitions. A pair consists of the same task identity under both methods. For an operational contrast, each pair contributes $-1$, $0$, or $1$ from the difference in success indicators. An exact two-sided McNemar test conditions on the number of discordant binary indicators and evaluates equal marginal probabilities using a binomial model. Bootstrap intervals resample paired task identities where supplied by the archived protocol. Because the state of the Bank depends on order, these intervals should be read descriptively.
+
+In the ALFWorld five-method subset, Trajectory versus Original is +14 points, 95\% interval $[-2,+30]$, exact $p=0.1435$. ReasoningBank versus Original is +16 points, interval $[+6,+28]$, exact $p=0.0215$ before correction. That latter pointwise interval and the non-significant multiplicity-adjusted result address different questions. Joint evaluation shrinks the Trajectory--Original sample to 25 and yields zero observed difference within that subset. The supplement includes the complete archived correction families and distinguishes their scopes. ScienceWorld has no success discordances.
+
+\section{Descriptive comparison across ALFWorld task streams}
+\datatable{historical}{Historical and current ALFWorld streams. Each row is a distinct 50-attempt arm. The historical rows do not expand the 1,000-attempt formal scope.}{tab:historical}
+Original CSEM obtained 32/50 and 31/50 in M8 and M9, versus 25/50 in current Standard50. No Memory yielded 28/50, 28/50 and 26/50, respectively. Task identity, exposure and method sets vary across the three streams. These results describe stream sensitivity without pooling online histories.
+\section{Case evidence and protocol parameters}
+An operation-conflict case uses a cleaning source and a cooling recipient. The source explanation has meaningful structure, yet the recipient requires a different transformation, tool and state. Original's public contract reports a conflict and does not send that strategy. A recipient with an unchanged operation and a changed destination receives guidance rebound to its public target. In PACE, opening a currently closed receptacle is eligible only when its own evidence is strong enough, regardless of whether the larger demonstration can be reused.
+
+Original CSEM's low-token development performance is interpreted with its small denominator, exposed identity set and fixed memory allowance. The matched PACE comparison holds actor and representation verification constant and varies when retrieval is permitted. Archived actor and native capability runs are separate and contribute no attempts to the formal count. Partial runs, superseded failed attempts and recorded fixtures are excluded. The completed WebShop comparison is bound to the M25-N freeze. The old stopped run remains outside the main table.
+
+\section{WebShop operational reliability supplement}
+\textbf{Incomplete Formal Run / Matched-prefix Analysis.}
+The first formal stream stopped with 89 of 250 task results persisted. The failure was consistent with the ReasoningBank storage-capacity exception inferred by the run audit. The stopping exception is treated as an inferred diagnosis. The comparable subset consists of the same first 15 ordered goals under each method, for 75 paired attempts. The 14 later completed results and the interrupted attempts are excluded from the comparison. These observations are excluded from the 1,000 formal attempts. The task pool uses synthetic goals on the 1K catalogue. It differs from the original WebShop human-goal evaluation \cite{webshop}, and external exposure remains uncertified.
+
+\datatable{webshop_prefix}{WebShop-Synthetic, incomplete formal run. Exact success and coverage use the common 15 attempts per method. Mean reward is conditional on scored attempts.}{tab:webprefix}
+Original CSEM and Basic Strategy tie for the highest exact rate, 6/15 (40\%). CSEM's USD 0.0432195 is 84.57\% lower than Trajectory and 57.20\% lower than ReasoningBank. It costs more per success than Basic Strategy and No Memory. Only 7/15 CSEM episodes are scored, versus 8/15 for each of those baselines. Mean scored reward thus describes a selected subset. No claim of a significant advantage follows from this descriptive prefix.
+
+The 75 comparable attempts use USD 0.4854180 in modeled settlement. Accounting for later completed attempts and interrupted work raises the first run's known cost to USD 0.5695233. Evidence includes actual CSEM formation, 13 Compatible decisions and 196 nonempty memory hashes across 13 of the 15 prefix tasks. The bound request path and response identifiers support evidence of nonempty memory. Historical raw prompts and complete serialized memory cannot be independently inspected, so the exact transmitted instructions and their causal effects remain unresolved.
+
+
+The final complete run is separate and uses a revised typed capacity-refusal policy, with independent Bank and ledger. Its 250 attempts enter the main results; none of the older 89 results is joined to them.
+
+\paragraph{Reproducibility and audit trail.}
+The evidence index records relative paths and SHA-256 identifiers. The importer reads frozen formal results and existing reports, verifies the frozen WebShop source-file hashes and matched task rows, and writes only the submission bundle. Import does not start a native environment or transport. The M25-N audit binds authorization, closure and settled usage. This bundle rechecks frozen source hashes, task order, outcome counts and audited resource totals. A changed source stops the build. The generated CSVs and vector figures provide independent entry points for checking every plotted numerator and denominator against published source records.
+
+\FloatBarrier
+\end{document}

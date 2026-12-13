@@ -1,0 +1,94 @@
+\section{Methodology}\label{sec:method}
+\subsection{Sequential interaction and official outcomes}
+For task $k$, the Actor receives public goal $x_k$, current evidence $z_{k,t}$ and memory $I_{k,t}$. Memory reads only the earlier committed bank $M_k$ and current public inputs. The update uses the sealed public trace $\tau_k$. Private evaluator state, hidden goals and future episodes are excluded from both operations.
+
+The official observation is typed by benchmark:
+\[
+Y_k\in\begin{cases}
+\{\mathrm{True},\mathrm{False}\}\cup\{\bot\},&\text{ALFWorld, AppWorld, ScienceWorld},\\
+[0,1]\cup\{\bot\},&\text{WebShop-Synthetic}.
+\end{cases}
+\]
+Here $\bot$ means unscored. Coverage uses $C_k^{\rm eval}=\mathbf{1}[Y_k\ne\bot]$. Success uses $S_k=\mathbf{1}[Y_k=\mathrm{True}]$ for binary benchmarks and $S_k=\mathbf{1}[Y_k=1]$ for WebShop. Scored WebShop outcomes are exact ($Y_k=1$), partial ($0<Y_k<1$), or zero ($Y_k=0$). The operational indicators preserve the underlying official labels.
+
+\subsection{Original CSEM: evidence-grounded experience}
+\plot{1}{CSEM formation and transfer. Public feedback from the Actor becomes the historical trace for the next update.}{fig:csem}
+A unit $u=(r,h,a,p,\ell,q)$ stores rule $r$, reusable guidance $h$, applicability $a$, premise references $p$, source lineage $\ell$, and source support $q$. The lineage identifies the task and record hash. Grounding converts public events to rule-addressable premises. If $G_b(\tau)$ is the benchmark-specific grounding step, the verifier evaluates
+\[
+v_s(u,\tau)=\operatorname{Verify}_b(r,a,\operatorname{Resolve}(p,G_b(\tau)),\ell).
+\]
+For the ALFWorld state binding, source formation uses the earliest executed pickup, earliest executed matching transformation and latest placement, checking $j_p<j_f<j_d$. Missing source conditions prevent certification. The procedure may be supported without a known official outcome. An executed episode endpoint is not in itself proof of the desired state change.
+
+\paragraph{Example.} An ALFWorld cleaning unit records acquire--clean--deliver, an object role, required state clean, a cleaning appliance requirement and references to the ordered source premises. A target contract for cleaning a cloth and placing it on a countertop binds the current object role and destination, along with the operation, required state, quantity and placement relation where parsed. Adaptation renders current roles rather than copying historical instance numbers. A cooling recipient conflicts on operation and required state. Missing public tool evidence leaves the relevant check unresolved. A destination change can be compatible if the current role is supported and the remaining conditions hold.
+
+\subsection{Compatibility, selection and complete-unit packing}
+Let $K_k=P_b(x_k)$ be the partial public Task Contract. For the ALFWorld state binding, let $D$ indicate a contradiction and $U$ an unresolved necessary check after base and state-specific verification.
+\[
+V_b(u,K_k,z)=\begin{cases}
+\mathrm{Conflict},&D,\\
+\mathrm{Unknown},&\neg D\wedge U,\\
+\mathrm{Compatible},&\neg D\wedge\neg U .
+\end{cases}
+\]
+The logged verdict and admission are distinct. Admission also requires base support and adaptation checks. Gate-off relaxes rejection of a recorded conflict when the remaining checks, including missing-evidence protections, permit it. Other benchmark adapters implement their own field comparison and render.
+
+Original enumerates candidates in the applicable store order and renders each accepted unit using current public roles. With a rendered unit $v_j=R_b(u_j,K_k,z)$, it appends to the list $L_j$ only if
+\[
+\operatorname{Admit}_b(u_j,K_k,z)\ \wedge\
+T_b(\operatorname{Serialize}(L_j+[v_j]))\le B .
+\]
+ScienceWorld counts the sum of complete text units. Over-budget units remain whole and are skipped. On a permitted update, $M_{k+1}=\operatorname{Commit}_b(M_k,F_b(\tau_k))$ appends grounded admissible records subject to deduplication and capacity. The ALFWorld strategy key combines rule, canonical applicability and text. Rollback restores the checkpoint on the applicable failure path.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\hrule\medskip\textbf{Algorithm 1. Original CSEM}\medskip
+\begin{tabbing}
+\hspace{1.4em}\=\hspace{1.4em}\=\kill
+\textbf{Input:} ordered tasks, native public interfaces, empty bank, memory budget $B$\\
+\textbf{Output:} official outcomes when available, decisions, updated bank\\
+\textbf{for} each task $k$ in order \textbf{do}\\
+\> Reset world, parse $K_k$, checkpoint $M_k$, and set $L\gets()$\\
+\> \textbf{for} each candidate $u$ in its partition's store order \textbf{do}\\
+\>\> Verify source evidence and compute the target verdict\\
+\>\> \textbf{if} admitted \textbf{then} render the complete unit against current roles\\
+\>\> \textbf{if} admitted and the trial list fits $B$ \textbf{then} append the whole unit\\
+\> Execute the Actor with $L$ and seal the public trace $\tau_k$\\
+\> \textbf{if} update is permitted \textbf{then} form and commit admissible units from $\tau_k$\\
+\> \textbf{if} rollback is required \textbf{then} restore $M_k$\\
+\> Record separate evaluation, usage and closure under the native protocol
+\end{tabbing}
+\hrule
+\end{minipage}\par\medskip
+
+\subsection{PACE: progress-aware multi-granularity retrieval}
+PACE is an ALFWorld extension. It stores source-linked representations at three scopes: strategy, local segment and full trajectory. A full route needs agreement across parsed task fields, source proof, the public tool protocol and matching admissible actions; confirmed progress or an anomaly can invalidate it. Native move-to feedback alone cannot certify an in-versus-on relation. A local segment can establish a currently useful opening action using a supported receptacle type and a current closed-receptacle affordance. A strategy is checked at the scope of its roles, count, operation, required state and tool. The placement-only Lite recovery forms local segments for placement.
+
+Source rows are ordered by the dot product of normalized word-hash embeddings of the target and source goals, with stable ties. The route examines representations in their stored order and selects the first Compatible complete unit that fits:
+\[
+I_{k,t}=\operatorname{FirstFit}_{B}
+ \bigl(r\in\operatorname{Order}_{s_b}(M_k,x_k):
+ V_{\mathrm{scope}(r)}(r,K_k,z_{k,t})=\mathrm{Compatible}\bigr).
+\]
+Similarity ranks sources. It does not provide compatibility evidence.
+\plot{2}{PACE routing. Static selects at reset; Lite adds within-episode retrieval. Both revalidate before sending and can withdraw stale context.}{fig:pace}
+Let $E_t$ be the accumulated verified effects and $A_t$ the current public closed-receptacle set. The implementation compares consecutive signatures $d_t=H(A_t,E_t)$. Let $a_t$ be a normalized anomaly string, with $a_t=\emptyset$ when absent. Lite re-routes at task start or when $d_t\ne d_{t-1}$ or $a_t$ is a nonempty anomaly not yet observed in the episode. Static routes only at task start. Both withdraw stale advice before sending; Static does not search for a replacement during execution.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\hrule\medskip\textbf{Algorithm 2. PACE Static / Lite}\medskip
+\begin{tabbing}
+\hspace{1.4em}\=\hspace{1.4em}\=\kill
+\textbf{Input:} public task, historical bank, mode, token budget $B$\\
+\textbf{Output:} sent units, closed public episode, updated bank\\
+Checkpoint bank; initialize effects, anomaly set, signature and selection\\
+\textbf{while} episode active and execution budget permits \textbf{do}\\
+\> Extract verified effects and current public affordances\\
+\> \textbf{if} first step or Lite trigger fires \textbf{then}\\
+\>\> Rank sources; verify scope; select first Compatible complete unit fitting $B$\\
+\> Update signature and observed anomalies\\
+\> \textbf{if} selection is stale \textbf{then} use empty context \textbf{else} use selected unit\\
+\> Send Actor request; execute admissible action and observe public feedback\\
+Form and commit eligible scoped representations; restore bank on rollback\\
+Record separate evaluation, settlements and world closure
+\end{tabbing}
+\hrule
+\end{minipage}\par\medskip
+\FloatBarrier

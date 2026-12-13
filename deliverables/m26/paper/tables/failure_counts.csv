@@ -1,0 +1,8 @@
+method,termination,count
+Basic Strategy,native_terminal_failure,19
+Basic Strategy,runner_step_limit,31
+Original CSEM,native_terminal_failure,21
+Original CSEM,provider_output_failure,1
+Original CSEM,runner_step_limit,28
+No Memory,native_terminal_failure,18
+No Memory,runner_step_limit,32

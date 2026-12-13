@@ -1,0 +1,451 @@
+{
+  "schema": "m11-final-method-freeze-v1",
+  "freeze_date": "2026-12-08",
+  "research_phase": "closed",
+  "execution_authorized": false,
+  "primary_method": "Original CSEM",
+  "primary_by_benchmark": {
+    "ALFWorld": "alfworld-original-csem",
+    "AppWorld": "appworld-original-csem",
+    "ScienceWorld": "scienceworld-original-csem"
+  },
+  "versions": {
+    "alfworld-original-csem": {
+      "benchmark": "ALFWorld",
+      "disposition": "primary",
+      "contract": "configs/m8_alfworld_formal_main_pre_authorization_v5.json",
+      "contract_sha256": "a5befbc90cb278954607f43cbf32c77b59e4041a71d2164e458ae8a193588c8f",
+      "arm": "CSEM Full",
+      "actor_runner": "ALFWorldProductionRunner / DeepSeekActorProvider",
+      "world_evaluator": "NativeALFWorldFactory / ALFWorldEvaluationBinding(simulated=False)",
+      "memory": "make_alfworld_placement_memory and make_alfworld_state_memory; full evidence and compatibility gates",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "model_version": "DeepSeek-V4.1-Flash-1017",
+        "seed": 0,
+        "limits": {
+          "cached_input_usd_per_million": 0.006,
+          "calls_experiment": 19200,
+          "calls_per_method": 6400,
+          "calls_per_task": 64,
+          "input_usd_per_million": 0.3,
+          "max_output_tokens": 512,
+          "max_steps": 64,
+          "output_usd_per_million": 1.2,
+          "usd_experiment": 15.0,
+          "usd_per_method": 5.0,
+          "usd_per_task": 0.05
+        },
+        "prompt_sha256": "7ef58af39dd3edc25f9b871855d0e11f7b18f31d6ea4f4436bae511f5dc0678a",
+        "memory_injection_tokens": 4000,
+        "cache_revision": "2.1.1",
+        "memory_storage_bytes": 262144,
+        "initial_bank": "empty per method",
+        "native_method": "CSEM Full",
+        "partitions": [
+          "alf_placement",
+          "alf_state_transform"
+        ]
+      },
+      "source_sha256": {
+        "experiments/m6_memory_runner/alfworld_formal_execution_cli.py": "4eca603829ed58507739530ad82f054c4147fec0f006abe22cbeaadd51290b9c",
+        "experiments/m6_memory_runner/alfworld_formal_evaluation.py": "ee48c72dd900b335edca2dd84682e835375d62af60a58e30801a86945557fee6",
+        "experiments/m6_memory_runner/alfworld_production_runner.py": "8d93345fba5fa4df2c90a412b8b1532ea12b9f624aad57ef661a1173d59b7457",
+        "experiments/m6_memory_runner/alfworld_deepseek.py": "b4503d6fb1bf5fa7b6151bc3e014572ea3a81f5d784b96c763554efb199bb794",
+        "experiments/m6_memory_runner/alfworld_native_binding.py": "51ce898a01307379fc8f45e0e42509a7e495ee52138d35168ae36af370e1634a",
+        "csem/alfworld_memory.py": "ae1f1768a1eb2d71b1a1f9aa0693459369fe7f2bb7ce82b875dbcd9ff1e59936",
+        "csem/alfworld_state_memory.py": "fdf3181e71870b3dea0d8cce2ca2a315c0d9c9ca55bb4dd3092ef550a92dadba",
+        "csem/alfworld_benchmark.py": "c8d0297bea09f263c5702cd53f6fe92a43654e4e5a50a02528e3c133d91710f9",
+        "csem/appworld_adapter.py": "3cfbacb6765f2172a1f0d7b048d7327d36a16cce2d44a212e02431beac8be46b",
+        "csem/strategy.py": "95f8214a7e0fb69f29fed383fa46f9768326e6a5ef53f0fb6c6138d23113450f"
+      },
+      "external_sha256": {},
+      "method_sha256": "8e72a6e7f3d9e6887ed8eea6e29f35facfc4cd9f0a303193d22223a84694349b"
+    },
+    "appworld-original-csem": {
+      "benchmark": "AppWorld",
+      "disposition": "primary",
+      "contract": "configs/m10_a11_appworld_dev24.json",
+      "contract_sha256": "73041325702bf31c99e402c71a85ac3df1c2c3d55727801f1c5f57fa32d58917",
+      "arm": "Original CSEM",
+      "actor_runner": "appworld_dev32.execute / v11 solve / native_llm(ChatPolicy)",
+      "world_evaluator": "bind_production_factories / evaluate_task",
+      "memory": "CSEM Full ProductionMemoryHook; standard_react path; authentication prerequisite branch disabled for this arm",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seeds": [
+          0
+        ],
+        "base_prompt_sha256": "81fce5add4bf30ca7d58baebd353cf8d9ed401bc2322b8956a86af2329d109f2",
+        "memory_injection_tokens": 4000,
+        "runtime_versions": {
+          "appworld": "0.1.4.dev0",
+          "freezegun": "1.5.1",
+          "litellm": "1.65.0",
+          "openai": "1.109.1",
+          "pytest": "8.3.3",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.44.2"
+        },
+        "generator_max_calls": 24,
+        "max_react_rounds": 24,
+        "model_max_input_tokens": 24000,
+        "model_max_output_tokens": 2048,
+        "memory_storage_bytes": 262144,
+        "initial_bank": "empty per method",
+        "token_counter": "frozen v11 Native tokenizer",
+        "native_method": "CSEM Full",
+        "memory_provider_calls": 0,
+        "actor_phase_usd": 0.099999,
+        "native_memory_phase_placeholder_usd": 1e-06
+      },
+      "source_sha256": {
+        "sa_csem_pilot/appworld_dev32.py": "9d3f2eddedef27f0f481d73e9e0c18403583392bd88ee7f5f02ca3a10636f26d",
+        "experiments/m6_memory_runner/factories.py": "546fc04fbfabcab1644969dbeab43c5b5793409b9d04f338646fe9db3eb87093",
+        "experiments/m6_memory_runner/runtime_config.py": "eb5e3a27dc240b9a02bb784c910e59b3be2d84a500f56c427954364d9bd3b5ad",
+        "experiments/m6_memory_runner/production_glue.py": "2b5816b46bc6d8a47cd6921c935d270a293f01860a111b532bfe3d7e88b9937e",
+        "csem/appworld_adapter.py": "3cfbacb6765f2172a1f0d7b048d7327d36a16cce2d44a212e02431beac8be46b",
+        "csem/strategy.py": "95f8214a7e0fb69f29fed383fa46f9768326e6a5ef53f0fb6c6138d23113450f",
+        "appworld_formal50/v2_policy.py": "9ec99594bac5d6815c371911f4a0be3061af7835d18e3241c7faf7b0d0902fdf"
+      },
+      "external_sha256": {
+        "experiments/memory_benchmark_v11/agent.py": "e698a2cb3545e40e2ded6634a5424034761aa3414114f778bd06e0fa10c57617",
+        "experiments/memory_benchmark/llm.py": "6bf80d7415661188ee2066bd1fbf557b7d298eb70a6e6ce276ba64e88e85610b",
+        "src/appworld/evaluator.py": "0fc79205bf7e5828988497d6938b6f69d51fb0f7cd8990c25bf0739cba51010e",
+        "src/appworld/environment.py": "f1ede383bc5833af31c3af1d99d987b8cbdd49c2f7a0bdda227b5e006e70c618",
+        "src/appworld/requester.py": "852b1d9264316d3e0f6cf930312b6e9ef0f01117ceb8cbd9416547f41f813bcd",
+        "src/appworld/apps/api_docs/apis.py": "3a1a10581092d40f1258dc594e68e0d08deb844e7fda4932c5c0d4460c16705f",
+        "experiments/memory_benchmark_v11/config.py": "585c64b3db61937763e46b3dd4ea33e63acef2f19be92615b3fe7c4a53265a6f",
+        "experiments/memory_benchmark_v11/learning.py": "ce23cbab03169da694991973d55ba34e495d7e23265d9ebf3732105bae3a7328",
+        "experiments/memory_benchmark_v11/metering.py": "0ccea0d1140834538b6b30e5576208bfdb5cb4d05a4d99a36dd397bbdaeb69b6"
+      },
+      "method_sha256": "ee4b0e2687846c08a70ed2a05ea7a027eacb369fb4cb45bc7c500fbf240d5473"
+    },
+    "scienceworld-original-csem": {
+      "benchmark": "ScienceWorld",
+      "disposition": "primary",
+      "contract": "configs/m10_a9_scienceworld_dev32.json",
+      "contract_sha256": "0b106d5d906c56f124ebf7a709d2fcd2e93d8c6049badfa91be9e6ba7567e8e5",
+      "arm": "Original CSEM",
+      "actor_runner": "ScienceWorldProductionRunner / ScienceWorldDeepSeekProvider / render_prompt",
+      "world_evaluator": "QualifiedAdapter / NativeScienceWorldFactory / ScienceWorldBenchmarkAdapter.task_success",
+      "memory": "ScienceWorldCSEMMemory under CSEM Full; Original Actor Action-ID prompt; original terminal update lifecycle",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seed": 0,
+        "limits": {
+          "max_steps": 40,
+          "max_output_tokens": 512,
+          "calls_per_task": 40,
+          "calls_per_method": 320,
+          "calls_experiment": 1280,
+          "usd_per_task": 0.1,
+          "usd_per_method": 0.8,
+          "usd_experiment": 3.2,
+          "input_usd_per_million": 0.3,
+          "cached_input_usd_per_million": 0.006,
+          "output_usd_per_million": 1.2
+        },
+        "prompt_sha256": "0f74ee7bed71def15ad0b78b53e9744d8af7d7234358b62c3a119eb95d9b4ec1",
+        "versions": {
+          "scienceworld": "1.2.3",
+          "openai": "1.109.1",
+          "py4j": "0.10.9.9"
+        },
+        "response_failure_policy": "continue_after_settled_explicit_length_only",
+        "memory_injection_tokens": 4000,
+        "memory_storage_bytes": 262144,
+        "initial_bank": "empty per method",
+        "context_limit": 1000000,
+        "token_counter": "UTF-8 byte bound",
+        "actor": "Original Action-ID Actor"
+      },
+      "source_sha256": {
+        "experiments/m6_memory_runner/scienceworld_dev32.py": "76a5085d80b9fd4b0201743dfdcd501b1fa998a0fe2a8410cdd22b8b743b9a2f",
+        "experiments/m6_memory_runner/m10_a4_candidate.py": "972e15371b8bc2d7ed13a382a65afeb767d33393a692d30a03539a2b3900167d",
+        "experiments/m6_memory_runner/scienceworld_production_runner.py": "6096860ff0e4e15cb58549db7606a93c54876ad7f7632489cdad93811947bd2a",
+        "experiments/m6_memory_runner/scienceworld_deepseek.py": "94b438e448a741ea606090a31a55c36c80e252e5aeeae081f466b345bda4474c",
+        "experiments/m6_memory_runner/scienceworld_native_binding.py": "22840b6cc8d4abf4a22f15eb654243fb03db740de3783ff5f0b542da08fbe72c",
+        "csem/scienceworld_benchmark.py": "d07929eb013dc049ff71a97e0507d966a112f779be4267a8dd0e68fc05a64103",
+        "csem/scienceworld_memory.py": "ed07834cbd7bdb4922f9228a09ca199325c4382616716d387bd045761b435358",
+        "csem/scienceworld_evidence_verifier.py": "49020f7c0a65ddb81cea1c5aa4b2c97d5c7936dcc999e164ba1882ab8c8b683a",
+        "csem/scienceworld_contract.py": "3351f8d4cc5989af546220ba1375cf757bbbec3ace0b718dc41b8ce27dac2e0b"
+      },
+      "external_sha256": {},
+      "method_sha256": "ccbb3361b98fb504f28ee4192ed6b54cac79f1bd4272fde69cc9c8b010332df9"
+    },
+    "alfworld-u-csem": {
+      "benchmark": "ALFWorld",
+      "disposition": "exploratory",
+      "contract": "artifacts/m9_alfworld_u_csem/development_manifest_v7_adapter_fix.json",
+      "contract_sha256": "ee26510aa5780530880f0e38f1131a59b0613ba26b0fbad11047355a575be928",
+      "arm": "U-CSEM",
+      "actor_runner": "bind_development_runner",
+      "world_evaluator": "ALFWorld Native development",
+      "memory": "Observed procedure formation with bounded evidence store",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seed": 0,
+        "limits": {
+          "max_steps": 64,
+          "max_output_tokens": 512,
+          "calls_per_task": 64,
+          "calls_per_method": 1280,
+          "calls_experiment": 3840,
+          "usd_per_task": 0.1,
+          "usd_per_method": 2.0,
+          "usd_experiment": 6.0,
+          "input_usd_per_million": 0.3,
+          "cached_input_usd_per_million": 0.006,
+          "output_usd_per_million": 1.2
+        },
+        "prompt_sha256": "7ef58af39dd3edc25f9b871855d0e11f7b18f31d6ea4f4436bae511f5dc0678a",
+        "memory_injection_tokens": 4000,
+        "memory_storage_budget_bytes": 262144,
+        "cache_revision": "2.1.1"
+      },
+      "source_sha256": {
+        "u_csem/binding.py": "f5b0f186145fc799b7d9c200cf44d0223d1551371d4db08161971f827d4ab6dc",
+        "u_csem/formation.py": "8f68ad33f6d1406e45ad89ff9a47727cc079a9ce049f3e683366ef7fbc9333c6",
+        "u_csem/bounded_store.py": "b13a1b65ba9afaf9e1db6d64a168bae2002a27d404bec5fb3f01fd9dbde6d8c6"
+      },
+      "external_sha256": {},
+      "method_sha256": "aa9fafdf8e864083aa0528da81498fd61b6d763a5b01477a039a808d90b3fc36"
+    },
+    "alfworld-selective-u-csem": {
+      "benchmark": "ALFWorld",
+      "disposition": "exploratory",
+      "contract": "artifacts/m9_selective_u_csem/pre_authorization_v3.json",
+      "contract_sha256": "88eb16c2827e53dac8a8a2e4cc7b263a363677365842e1574d75835450a8cc72",
+      "arm": "Selective U-CSEM",
+      "actor_runner": "SelectiveURunner",
+      "world_evaluator": "ALFWorld Native development",
+      "memory": "Complete compatible units, strict deduplication, top-1 output",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seed": 0,
+        "limits": {
+          "max_steps": 64,
+          "max_output_tokens": 512,
+          "calls_per_task": 64,
+          "calls_per_method": 1280,
+          "calls_experiment": 3840,
+          "usd_per_task": 0.1,
+          "usd_per_method": 2.0,
+          "usd_experiment": 6.0,
+          "input_usd_per_million": 0.3,
+          "cached_input_usd_per_million": 0.006,
+          "output_usd_per_million": 1.2
+        },
+        "prompt_sha256": "7ef58af39dd3edc25f9b871855d0e11f7b18f31d6ea4f4436bae511f5dc0678a",
+        "memory_injection_tokens": 4000,
+        "memory_storage_budget_bytes": 262144,
+        "cache_revision": "2.1.1"
+      },
+      "source_sha256": {
+        "selective_u_csem/runner.py": "2461a90689123b789097a9ed40391e880201a35463c9355d19d4def3e0d62c38",
+        "selective_u_csem/selection.py": "b1283acb4c84d45e0368bae31e8e89f1a731fbbccc32533bda91a7dfc7cef2b5",
+        "selective_u_csem/production.py": "8a20db268c535992200e2ef290bbd4e645c3dffa71363577c33a46a42db696af",
+        "u_csem/bounded_store.py": "b13a1b65ba9afaf9e1db6d64a168bae2002a27d404bec5fb3f01fd9dbde6d8c6"
+      },
+      "external_sha256": {},
+      "method_sha256": "a0721fdd995c841f953892062fc3bb79d73787dc8c8550245cb42d26a4b72255"
+    },
+    "appworld-b-c": {
+      "benchmark": "AppWorld",
+      "disposition": "exploratory",
+      "contract": "configs/m10_a7_appworld_dev32.json",
+      "contract_sha256": "fedd1c1e2cf9e2a99912d58ac3f6b8a70d57ce854be847b6c22417c6ce4ac86a",
+      "arm": "A-CSEM",
+      "actor_runner": "bind_trusted_native",
+      "world_evaluator": "AppWorld Native v11",
+      "memory": "Adaptive conditions and event-triggered deferred verification",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seeds": [
+          0
+        ],
+        "base_prompt_sha256": "81fce5add4bf30ca7d58baebd353cf8d9ed401bc2322b8956a86af2329d109f2",
+        "memory_injection_tokens": 4000,
+        "runtime_versions": {
+          "appworld": "0.1.4.dev0",
+          "freezegun": "1.5.1",
+          "litellm": "1.65.0",
+          "openai": "1.109.1",
+          "pytest": "8.3.3",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.44.2"
+        },
+        "generator_max_calls": 24,
+        "max_react_rounds": 24,
+        "model_max_input_tokens": 24000,
+        "model_max_output_tokens": 2048
+      },
+      "source_sha256": {
+        "sa_csem_pilot/adaptive_appworld.py": "279fb0575d67a88bfb9838363c2fc36e5a746ae27f0ccb01d76f5bf3f5377600",
+        "sa_csem_pilot/appworld_trusted_native.py": "83c0186cc04aed3807ef720ace3afc537a4c03ef0ae5202f8ae2682cce87c41a",
+        "sa_csem_pilot/appworld_document_boundary.py": "c3c393a8c61f7ce515d02824179b995cca72810d2ad4d68fe7b9a9760d99e33d"
+      },
+      "external_sha256": {
+        "experiments/memory_benchmark_v11/agent.py": "e698a2cb3545e40e2ded6634a5424034761aa3414114f778bd06e0fa10c57617",
+        "experiments/memory_benchmark/llm.py": "6bf80d7415661188ee2066bd1fbf557b7d298eb70a6e6ce276ba64e88e85610b",
+        "src/appworld/evaluator.py": "0fc79205bf7e5828988497d6938b6f69d51fb0f7cd8990c25bf0739cba51010e",
+        "src/appworld/environment.py": "f1ede383bc5833af31c3af1d99d987b8cbdd49c2f7a0bdda227b5e006e70c618",
+        "src/appworld/requester.py": "852b1d9264316d3e0f6cf930312b6e9ef0f01117ceb8cbd9416547f41f813bcd",
+        "src/appworld/apps/api_docs/apis.py": "3a1a10581092d40f1258dc594e68e0d08deb844e7fda4932c5c0d4460c16705f",
+        "experiments/memory_benchmark_v11/config.py": "585c64b3db61937763e46b3dd4ea33e63acef2f19be92615b3fe7c4a53265a6f",
+        "experiments/memory_benchmark_v11/learning.py": "ce23cbab03169da694991973d55ba34e495d7e23265d9ebf3732105bae3a7328",
+        "experiments/memory_benchmark_v11/metering.py": "0ccea0d1140834538b6b30e5576208bfdb5cb4d05a4d99a36dd397bbdaeb69b6"
+      },
+      "method_sha256": "70e5edd030c0c8440e5d9c0e901ebd36d5fafd74abefa695b4f74073e76d640f"
+    },
+    "appworld-authentication": {
+      "benchmark": "AppWorld",
+      "disposition": "exploratory",
+      "contract": "configs/m10_a11_appworld_dev24.json",
+      "contract_sha256": "73041325702bf31c99e402c71a85ac3df1c2c3d55727801f1c5f57fa32d58917",
+      "arm": "Revised A-CSEM",
+      "actor_runner": "appworld_dev32.execute / bind_trusted_native",
+      "world_evaluator": "AppWorld Native v11",
+      "memory": "Two exact authentication endpoints; trusted requester evidence and B+C packing",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seeds": [
+          0
+        ],
+        "base_prompt_sha256": "81fce5add4bf30ca7d58baebd353cf8d9ed401bc2322b8956a86af2329d109f2",
+        "memory_injection_tokens": 4000,
+        "runtime_versions": {
+          "appworld": "0.1.4.dev0",
+          "freezegun": "1.5.1",
+          "litellm": "1.65.0",
+          "openai": "1.109.1",
+          "pytest": "8.3.3",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.44.2"
+        },
+        "generator_max_calls": 24,
+        "max_react_rounds": 24,
+        "model_max_input_tokens": 24000,
+        "model_max_output_tokens": 2048
+      },
+      "source_sha256": {
+        "sa_csem_pilot/appworld_dev32.py": "9d3f2eddedef27f0f481d73e9e0c18403583392bd88ee7f5f02ca3a10636f26d",
+        "sa_csem_pilot/appworld_prerequisite.py": "d991190a640c12a7fb887df8dbb9c537f9324f24d9333bb08fc27aacfa86eab9",
+        "sa_csem_pilot/appworld_prerequisite_native.py": "748402456b166bd84a91df9e7c318127e5927352f8ad4c195e19463ea6d3fbd5",
+        "sa_csem_pilot/appworld_trusted_native.py": "83c0186cc04aed3807ef720ace3afc537a4c03ef0ae5202f8ae2682cce87c41a"
+      },
+      "external_sha256": {
+        "experiments/memory_benchmark_v11/agent.py": "e698a2cb3545e40e2ded6634a5424034761aa3414114f778bd06e0fa10c57617",
+        "experiments/memory_benchmark/llm.py": "6bf80d7415661188ee2066bd1fbf557b7d298eb70a6e6ce276ba64e88e85610b",
+        "src/appworld/evaluator.py": "0fc79205bf7e5828988497d6938b6f69d51fb0f7cd8990c25bf0739cba51010e",
+        "src/appworld/environment.py": "f1ede383bc5833af31c3af1d99d987b8cbdd49c2f7a0bdda227b5e006e70c618",
+        "src/appworld/requester.py": "852b1d9264316d3e0f6cf930312b6e9ef0f01117ceb8cbd9416547f41f813bcd",
+        "src/appworld/apps/api_docs/apis.py": "3a1a10581092d40f1258dc594e68e0d08deb844e7fda4932c5c0d4460c16705f",
+        "experiments/memory_benchmark_v11/config.py": "585c64b3db61937763e46b3dd4ea33e63acef2f19be92615b3fe7c4a53265a6f",
+        "experiments/memory_benchmark_v11/learning.py": "ce23cbab03169da694991973d55ba34e495d7e23265d9ebf3732105bae3a7328",
+        "experiments/memory_benchmark_v11/metering.py": "0ccea0d1140834538b6b30e5576208bfdb5cb4d05a4d99a36dd397bbdaeb69b6"
+      },
+      "method_sha256": "c80b716cf4eb9862d7652a858d41add2b828925a20ac86f39ad0bc683b525b55"
+    },
+    "scienceworld-local-extended": {
+      "benchmark": "ScienceWorld",
+      "disposition": "exploratory",
+      "contract": "configs/m10_a9_scienceworld_dev32.json",
+      "contract_sha256": "0b106d5d906c56f124ebf7a709d2fcd2e93d8c6049badfa91be9e6ba7567e8e5",
+      "arm": "A-CSEM",
+      "actor_runner": "ScienceWorldLocalEvidenceRunner extended_local",
+      "world_evaluator": "ScienceWorld Native / Original Actor",
+      "memory": "Local Evidence Formation, Extended Safe Update, exact corrective feedback scope",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "seed": 0,
+        "limits": {
+          "max_steps": 40,
+          "max_output_tokens": 512,
+          "calls_per_task": 40,
+          "calls_per_method": 320,
+          "calls_experiment": 1280,
+          "usd_per_task": 0.1,
+          "usd_per_method": 0.8,
+          "usd_experiment": 3.2,
+          "input_usd_per_million": 0.3,
+          "cached_input_usd_per_million": 0.006,
+          "output_usd_per_million": 1.2
+        },
+        "prompt_sha256": "0f74ee7bed71def15ad0b78b53e9744d8af7d7234358b62c3a119eb95d9b4ec1",
+        "versions": {
+          "scienceworld": "1.2.3",
+          "openai": "1.109.1",
+          "py4j": "0.10.9.9"
+        },
+        "response_failure_policy": "continue_after_settled_explicit_length_only"
+      },
+      "source_sha256": {
+        "experiments/m6_memory_runner/scienceworld_dev32.py": "76a5085d80b9fd4b0201743dfdcd501b1fa998a0fe2a8410cdd22b8b743b9a2f",
+        "experiments/m6_memory_runner/scienceworld_local_runner.py": "565ec19655031f61999c39682ed134a28aa31dd646331467ea944fc706210c1e",
+        "csem/scienceworld_local_memory.py": "b047c162bc5c18daaa950b9ec1e9ed6b3b2db75e2f3c5b171ef1e76f487114ea"
+      },
+      "external_sha256": {},
+      "method_sha256": "0f085c51d806a8709cef7e6cfe9317d18af4ad51fcb51f60d479f262f859baaa"
+    },
+    "scienceworld-progress-actor": {
+      "benchmark": "ScienceWorld",
+      "disposition": "do_not_adopt",
+      "contract": "configs/m10_sw3_actor_ab.json",
+      "contract_sha256": "5d54e503ab0fb5521b70f9a0cc26082e767a227c4ea0c5c8044912a6a15b82df",
+      "arm": "Progress-aware Actor + No Memory",
+      "actor_runner": "Progress-aware Actor",
+      "world_evaluator": "ScienceWorld Native Actor A/B",
+      "memory": "Independent Actor variant",
+      "configuration": {
+        "model_id": "deepseek-flash",
+        "limits": {
+          "max_steps": 40,
+          "max_output_tokens": 512,
+          "calls_per_task": 40,
+          "calls_per_method": 320,
+          "calls_experiment": 640,
+          "usd_per_task": 0.1,
+          "usd_per_method": 0.8,
+          "usd_experiment": 1.6,
+          "input_usd_per_million": 0.3,
+          "cached_input_usd_per_million": 0.006,
+          "output_usd_per_million": 1.2
+        },
+        "prompt_sha256": "0f74ee7bed71def15ad0b78b53e9744d8af7d7234358b62c3a119eb95d9b4ec1",
+        "versions": {
+          "scienceworld": "1.2.3",
+          "openai": "1.109.1",
+          "py4j": "0.10.9.9"
+        },
+        "response_failure_policy": "continue_after_settled_explicit_length_only"
+      },
+      "source_sha256": {
+        "experiments/m10_sw2/actor.py": "13dcfafe2c8f3c01fe1cf1014c2987e3bb154387f1a8bbe14b32545512192535",
+        "docs/m10_sw3_actor_ab_preregistration.md": "49ee721ba2a7f62f42a26259312a8cb28c12ab65039baf065b117260408b1f09"
+      },
+      "external_sha256": {},
+      "method_sha256": "d3edf1050423a7bf358c92d7d59d8e49af8e15f4ff86adf871db4d078a06953e"
+    }
+  },
+  "evidence_sha256": {
+    "reports/m10_a3_alfworld.md": "99f551723983a47d240355d24665fa90fb9e5ebd30263044bb67ddae9aaa4b60",
+    "reports/m9_u_csem_v7_analysis/summary.csv": "9e99457b40fb7192c9eb8fcb60da85397292f377ec04cf072b94bccaa7e74606",
+    "reports/m9_selective_u_csem_final/summary.csv": "0b084bd9168d355e80207b32dfa990362ba2e62195726963a674a36c8cd405b7",
+    "reports/m10_a12_appworld_dev24_analysis/audit.json": "8d78439bdeeecb5e5283a202a0a96b797cb73ef212b02d1649c9ce93ab233c34",
+    "reports/m10_a8_appworld_dev32_analysis/execution_audit.json": "e5fb7629855fd65399fc8d7404015ac3b33ae78f2d97d7fd16d1839be639bfb9",
+    "reports/m10_a9_source_certification/replay_summary.json": "dc204f76f0cd397855e8eadb5aa0e240863bab94f99a59c239609b9c47f2ca45",
+    "reports/m10_a10_prerequisite_investigation/applicability_replay.csv": "f38636f42911ccb2ddfbbefc03787ced89fcade7dea2f51ff80799425b74c603",
+    "reports/m10_a11_appworld_native_evidence.json": "2fef5b2a5a3ecdf477ef27444fdde83d343f6a317561f43f1718ec48950e59e1",
+    "artifacts/m10_a9_scienceworld_dev32_attempt/results.jsonl": "29e4665c5224bb01672dfa7a5fa676beb338619eeba076b18113e4047e900f73",
+    "artifacts/m10_sw3_actor_ab_attempt/results.jsonl": "fd8558d81fa0e2536b394a21daaac545c6f725cb6105b07d4162913368c4c492",
+    "docs/m10_sw3_actor_ab_preregistration.md": "49ee721ba2a7f62f42a26259312a8cb28c12ab65039baf065b117260408b1f09",
+    "reports/m10_a12_appworld_dev24_analysis/final_analysis.md": "4c3ae256e8f1ab1c699b4a96a69a835512cbacdd4790399195e36d207194e442",
+    "artifacts/m10_a9_scienceworld_dev32_attempt/events.jsonl": "5bc4c67c8cea9e07a352f318889695706e6d6d597e93e31eaf8901934f74dbaa",
+    "docs/m10_a1_appworld_native.md": "c3d75d77bea627dd91304fee9a4da503d38e4bcce9d1e57c2f216ccefd6faa5f",
+    "docs/m10_a2_scienceworld_local_evidence.md": "9756579269a0398be713da4a834429f989f8b9cc9a8cde61f372643ec57c7506",
+    "reports/m10_a10_prerequisite_investigation/decision.md": "f8125744871328999cb9cf6f0028c9a8c1cddd8e7219adc7d2dbb7d17bad1a2b"
+  },
+  "fingerprint_format": "SHA-256 of canonical sorted compact JSON for each version object with method_sha256 omitted"
+}

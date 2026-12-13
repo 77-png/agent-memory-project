@@ -1,0 +1,21 @@
+a,b,scope,n,a_only,b_only,delta,p,holm_p
+No Memory,Basic Strategy Memory,all,50,4,9,-0.1,0.266845703125,1
+No Memory,Basic Strategy Memory,both_official,38,2,9,-0.18421052631578946,0.0654296875,0.5888671875
+No Memory,CSEM Full,all,50,5,7,-0.04,0.7744140625,1
+No Memory,CSEM Full,both_official,43,4,6,-0.046511627906976744,0.75390625,1
+No Memory,Trajectory Memory,all,50,9,8,0.02,1,1
+No Memory,Trajectory Memory,both_official,40,8,6,0.05,0.79052734375,1
+No Memory,ReasoningBank-Adapted,all,50,12,2,0.2,0.012939453125,0.103515625
+No Memory,ReasoningBank-Adapted,both_official,13,1,2,-0.07692307692307693,1,1
+Basic Strategy Memory,CSEM Full,all,50,7,4,0.06,0.548828125,1
+Basic Strategy Memory,CSEM Full,both_official,38,6,2,0.10526315789473684,0.2890625,1
+Basic Strategy Memory,Trajectory Memory,all,50,11,5,0.12,0.210113525390625,1
+Basic Strategy Memory,Trajectory Memory,both_official,33,9,1,0.24242424242424243,0.021484375,0.21484375
+Basic Strategy Memory,ReasoningBank-Adapted,all,50,16,1,0.3,0.000274658203125,0.00274658203125
+Basic Strategy Memory,ReasoningBank-Adapted,both_official,12,0,1,-0.08333333333333333,1,1
+CSEM Full,Trajectory Memory,all,50,9,6,0.06,0.60723876953125,1
+CSEM Full,Trajectory Memory,both_official,40,8,6,0.05,0.79052734375,1
+CSEM Full,ReasoningBank-Adapted,all,50,15,3,0.24,0.007537841796875,0.067840576171875
+CSEM Full,ReasoningBank-Adapted,both_official,13,1,3,-0.15384615384615385,0.625,1
+Trajectory Memory,ReasoningBank-Adapted,all,50,11,2,0.18,0.0224609375,0.1572265625
+Trajectory Memory,ReasoningBank-Adapted,both_official,13,1,2,-0.07692307692307693,1,1

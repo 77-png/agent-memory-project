@@ -1,0 +1,251 @@
+task_index,task,method,reward,reward_all_attempts,official_coverage,exact_success,termination,actor_requests,total_requests,input_tokens,output_tokens,local_embedding_input_tokens,cost_usd,world_closed,checkpoint_verified,actor_memory_injections
+1,2524,No Memory,,0.0,0,0,step_limit,20,20,8672,109,0,0.0027324,True,True,0
+1,2524,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,8672,109,0,0.0027324,True,True,0
+1,2524,Trajectory Memory,,0.0,0,0,step_limit,20,20,8672,109,0,0.0027324,True,True,0
+1,2524,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,18107,542,67,0.0060825,True,True,0
+1,2524,CSEM Full,,0.0,0,0,step_limit,20,20,8672,109,0,0.0027324,True,True,0
+2,2376,No Memory,1.0,1.0,1,1,official_terminal,4,4,1731,27,0,0.0005517,True,True,0
+2,2376,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,4,4,1824,26,0,0.0005784,True,True,4
+2,2376,Trajectory Memory,1.0,1.0,1,1,official_terminal,4,4,1731,27,0,0.0005517,True,True,0
+2,2376,ReasoningBank-Adapted,0.8,0.8,1,0,official_terminal,3,5,4439,310,62,0.0017037,True,True,3
+2,2376,CSEM Full,1.0,1.0,1,1,official_terminal,4,4,1731,27,0,0.0005517,True,True,0
+3,1598,No Memory,0.8,0.8,1,0,official_terminal,7,7,3561,41,0,0.0011175,True,True,0
+3,1598,Basic Strategy Memory,0.8,0.8,1,0,official_terminal,8,8,4516,45,0,0.0014088,True,True,8
+3,1598,Trajectory Memory,,0.0,0,0,step_limit,20,20,32780,95,0,0.009948,True,True,20
+3,1598,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,26301,618,86,0.0086319,True,True,20
+3,1598,CSEM Full,,0.0,0,0,step_limit,20,20,11577,99,0,0.0035919,True,True,20
+4,376,No Memory,,0.0,0,0,step_limit,20,20,11654,129,0,0.003651,True,True,0
+4,376,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9431,130,0,0.0029853,True,True,20
+4,376,Trajectory Memory,,0.0,0,0,step_limit,20,20,31220,105,0,0.009492,True,True,20
+4,376,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,2,3,2068,215,48,0.0008784,True,True,2
+4,376,CSEM Full,,0.0,0,0,actor_output_invalid,20,20,14021,178,0,0.0044199,True,True,20
+5,4080,No Memory,1.0,1.0,1,1,official_terminal,8,8,4349,52,0,0.0013671,True,True,0
+5,4080,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,10,10,5999,60,0,0.0018717,True,True,10
+5,4080,Trajectory Memory,,0.0,0,0,step_limit,20,20,33629,101,0,0.0102099,True,True,20
+5,4080,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,27480,607,98,0.0089724,True,True,20
+5,4080,CSEM Full,,0.0,0,0,step_limit,20,20,12425,100,0,0.0038475,True,True,20
+6,2368,No Memory,,0.0,0,0,step_limit,20,20,8295,100,0,0.0026085,True,True,0
+6,2368,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,8,8,4347,52,0,0.0013665,True,True,8
+6,2368,Trajectory Memory,1.0,1.0,1,1,official_terminal,11,11,17848,64,0,0.0054312,True,True,11
+6,2368,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,26156,666,96,0.008646,True,True,20
+6,2368,CSEM Full,,0.0,0,0,step_limit,20,20,16242,141,0,0.0050418,True,True,20
+7,5280,No Memory,,0.0,0,0,step_limit,20,20,8272,99,0,0.0026004,True,True,0
+7,5280,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9452,99,0,0.0029544,True,True,20
+7,5280,Trajectory Memory,,0.0,0,0,step_limit,20,20,79306,100,0,0.0239118,True,True,20
+7,5280,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,53408,562,102,0.0166968,True,True,20
+7,5280,CSEM Full,,0.0,0,0,step_limit,20,20,9992,99,0,0.0031164,True,True,20
+8,2460,No Memory,1.0,1.0,1,1,official_terminal,5,5,2633,34,0,0.0008307,True,True,0
+8,2460,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,12152,96,0,0.0037608,True,True,20
+8,2460,Trajectory Memory,,0.0,0,0,step_limit,20,20,66796,97,0,0.0201552,True,True,20
+8,2460,ReasoningBank-Adapted,0.3333333333333333,0.3333333333333333,1,0,official_terminal,5,6,6448,129,43,0.0020892,True,True,5
+8,2460,CSEM Full,0.3333333333333333,0.3333333333333333,1,0,official_terminal,4,4,2490,32,0,0.0007854,True,True,4
+9,3116,No Memory,,0.0,0,0,step_limit,20,20,15133,217,0,0.0048003,True,True,0
+9,3116,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,15510,188,0,0.0048786,True,True,20
+9,3116,Trajectory Memory,,0.0,0,0,step_limit,20,20,40898,107,0,0.0123978,True,True,20
+9,3116,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,38880,566,53,0.0123432,True,True,20
+9,3116,CSEM Full,,0.0,0,0,step_limit,20,20,17493,161,0,0.0054411,True,True,20
+10,2424,No Memory,0.6,0.6,1,0,official_terminal,5,5,2719,44,0,0.0008685,True,True,0
+10,2424,Basic Strategy Memory,0.6,0.6,1,0,official_terminal,5,5,2989,44,0,0.0009495,True,True,5
+10,2424,Trajectory Memory,,0.0,0,0,step_limit,20,20,66164,104,0,0.019974,True,True,20
+10,2424,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,28357,713,108,0.0093627,True,True,20
+10,2424,CSEM Full,0.6,0.6,1,0,official_terminal,5,5,3145,43,0,0.0009951,True,True,5
+11,2369,No Memory,,0.0,0,0,step_limit,20,20,8540,108,0,0.0026916,True,True,0
+11,2369,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9620,108,0,0.0030156,True,True,20
+11,2369,Trajectory Memory,,0.0,0,0,actor_output_invalid,2,2,6618,66,0,0.0020646,True,True,2
+11,2369,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,2,3,2027,250,65,0.0009081,True,True,2
+11,2369,CSEM Full,,0.0,0,0,step_limit,20,20,10260,108,0,0.0032076,True,True,20
+12,635,No Memory,,0.0,0,0,step_limit,20,20,8664,112,0,0.0027336,True,True,0
+12,635,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9759,104,0,0.0030525,True,True,20
+12,635,Trajectory Memory,,0.0,0,0,step_limit,20,20,13504,112,0,0.0041856,True,True,20
+12,635,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,31097,653,136,0.0101127,True,True,20
+12,635,CSEM Full,,0.0,0,0,step_limit,20,20,10356,102,0,0.0032292,True,True,20
+13,1868,No Memory,1.0,1.0,1,1,official_terminal,6,6,3006,42,0,0.0009522,True,True,0
+13,1868,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,7,7,3865,46,0,0.0012147,True,True,7
+13,1868,Trajectory Memory,,0.0,0,0,step_limit,20,20,65564,99,0,0.019788,True,True,20
+13,1868,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,8,9,9561,178,41,0.0030819,True,True,8
+13,1868,CSEM Full,,0.0,0,0,step_limit,20,20,11460,98,0,0.0035556,True,True,20
+14,3437,No Memory,1.0,1.0,1,1,official_terminal,18,18,7102,86,0,0.0022338,True,True,0
+14,3437,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,8,8,3886,49,0,0.0012246,True,True,8
+14,3437,Trajectory Memory,,0.0,0,0,step_limit,20,20,63662,94,0,0.0192114,True,True,20
+14,3437,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,14,16,16959,541,41,0.0057369,True,True,14
+14,3437,CSEM Full,1.0,1.0,1,1,official_terminal,14,14,6822,69,0,0.0021294,True,True,14
+15,4518,No Memory,1.0,1.0,1,1,official_terminal,5,5,2774,32,0,0.0008706,True,True,0
+15,4518,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,11,11,6703,56,0,0.0020781,True,True,11
+15,4518,Trajectory Memory,,0.0,0,0,step_limit,20,20,66910,93,0,0.0201846,True,True,20
+15,4518,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,5,7,7925,408,76,0.0028671,True,True,5
+15,4518,CSEM Full,,0.0,0,0,step_limit,20,20,12819,92,0,0.0039561,True,True,20
+16,177,No Memory,,0.0,0,0,step_limit,20,20,8141,98,0,0.0025599,True,True,0
+16,177,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9225,99,0,0.0028863,True,True,20
+16,177,Trajectory Memory,,0.0,0,0,actor_output_invalid,11,11,36722,82,0,0.011115,True,True,11
+16,177,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,6,8,11314,527,82,0.0040266,True,True,6
+16,177,CSEM Full,,0.0,0,0,step_limit,20,20,9865,99,0,0.0030783,True,True,20
+17,223,No Memory,1.0,1.0,1,1,official_terminal,5,5,3501,40,0,0.0010983,True,True,0
+17,223,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,7,7,5439,48,0,0.0016893,True,True,7
+17,223,Trajectory Memory,1.0,1.0,1,1,official_terminal,14,14,49633,77,0,0.0149823,True,True,14
+17,223,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,34209,813,50,0.0112383,True,True,20
+17,223,CSEM Full,1.0,1.0,1,1,official_terminal,5,5,3935,40,0,0.0012285,True,True,5
+18,5636,No Memory,,0.0,0,0,step_limit,20,20,8720,111,0,0.0027492,True,True,0
+18,5636,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9800,111,0,0.0030732,True,True,20
+18,5636,Trajectory Memory,,0.0,0,0,step_limit,20,20,13560,111,0,0.0042012,True,True,20
+18,5636,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,43360,698,130,0.0138456,True,True,20
+18,5636,CSEM Full,,0.0,0,0,step_limit,20,20,15199,171,0,0.0047649,True,True,20
+19,6098,No Memory,,0.0,0,0,step_limit,20,20,9945,150,0,0.0031635,True,True,0
+19,6098,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,11050,157,0,0.0035034,True,True,20
+19,6098,Trajectory Memory,,0.0,0,0,actor_output_invalid,6,6,19609,54,0,0.0059475,True,True,6
+19,6098,ReasoningBank-Adapted,0.125,0.125,1,0,official_terminal,18,20,26932,758,27,0.0089892,True,True,18
+19,6098,CSEM Full,,0.0,0,0,step_limit,20,20,11740,171,0,0.0037272,True,True,20
+20,4711,No Memory,1.0,1.0,1,1,official_terminal,5,5,4069,46,0,0.0012759,True,True,0
+20,4711,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,4364,46,0,0.0013644,True,True,5
+20,4711,Trajectory Memory,1.0,1.0,1,1,official_terminal,8,8,16129,56,0,0.0049059,True,True,8
+20,4711,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,40696,655,84,0.0129948,True,True,20
+20,4711,CSEM Full,1.0,1.0,1,1,official_terminal,9,9,8679,62,0,0.0026781,True,True,9
+21,2156,No Memory,1.0,1.0,1,1,official_terminal,15,15,16554,78,0,0.0050598,True,True,0
+21,2156,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,6,6,6219,42,0,0.0019161,True,True,6
+21,2156,Trajectory Memory,,0.0,0,0,step_limit,20,20,96081,100,0,0.0289443,True,True,20
+21,2156,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,51656,631,82,0.016254,True,True,20
+21,2156,CSEM Full,,0.0,0,0,step_limit,20,20,24207,98,0,0.0073797,True,True,20
+22,6232,No Memory,,0.0,0,0,step_limit,20,20,12048,136,0,0.0037776,True,True,0
+22,6232,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,11763,136,0,0.0036921,True,True,20
+22,6232,Trajectory Memory,,0.0,0,0,step_limit,20,20,13499,109,0,0.0041805,True,True,20
+22,6232,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,35374,832,62,0.0116106,True,True,20
+22,6232,CSEM Full,,0.0,0,0,step_limit,20,20,13719,164,0,0.0043125,True,True,20
+23,2895,No Memory,,0.0,0,0,step_limit,20,20,23973,109,0,0.0073227,True,True,0
+23,2895,Basic Strategy Memory,0.5555555555555556,0.5555555555555556,1,0,official_terminal,12,12,8996,77,0,0.0027912,True,True,12
+23,2895,Trajectory Memory,,0.0,0,0,step_limit,20,20,79817,110,0,0.0240771,True,True,20
+23,2895,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,52711,708,124,0.0166629,True,True,20
+23,2895,CSEM Full,,0.0,0,0,step_limit,20,20,25717,110,0,0.0078471,True,True,20
+24,327,No Memory,1.0,1.0,1,1,official_terminal,5,5,3420,44,0,0.0010788,True,True,0
+24,327,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,3740,44,0,0.0011748,True,True,5
+24,327,Trajectory Memory,,0.0,0,0,step_limit,20,20,70444,105,0,0.0212592,True,True,20
+24,327,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,36955,639,114,0.0118533,True,True,20
+24,327,CSEM Full,1.0,1.0,1,1,official_terminal,5,5,3850,44,0,0.0012078,True,True,5
+25,1943,No Memory,0.05,0.05,1,0,official_terminal,3,3,1454,26,0,0.0004674,True,True,0
+25,1943,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9227,96,0,0.0028833,True,True,20
+25,1943,Trajectory Memory,,0.0,0,0,step_limit,20,20,66196,178,0,0.0200724,True,True,20
+25,1943,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,2,3,2269,329,34,0.0010755,True,True,2
+25,1943,CSEM Full,0.05,0.05,1,0,official_terminal,6,6,3510,52,0,0.0011154,True,True,6
+26,5191,No Memory,,0.0,0,0,step_limit,20,20,8635,102,0,0.0027129,True,True,0
+26,5191,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9715,102,0,0.0030369,True,True,20
+26,5191,Trajectory Memory,0.5,0.5,1,0,official_terminal,3,3,13079,24,0,0.0039525,True,True,3
+26,5191,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,27288,586,62,0.0088896,True,True,20
+26,5191,CSEM Full,,0.0,0,0,step_limit,20,20,12284,126,0,0.0038364,True,True,20
+27,2128,No Memory,,0.0,0,0,step_limit,20,20,11267,168,0,0.0035817,True,True,0
+27,2128,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,15104,166,0,0.0047304,True,True,20
+27,2128,Trajectory Memory,,0.0,0,0,step_limit,20,20,12935,104,0,0.0040053,True,True,20
+27,2128,ReasoningBank-Adapted,0.2857142857142857,0.2857142857142857,1,0,official_terminal,6,8,8941,554,98,0.0033471,True,True,6
+27,2128,CSEM Full,,0.0,0,0,step_limit,20,20,13574,166,0,0.0042714,True,True,20
+28,6723,No Memory,1.0,1.0,1,1,official_terminal,5,5,2769,38,0,0.0008763,True,True,0
+28,6723,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,3114,38,0,0.0009798,True,True,5
+28,6723,Trajectory Memory,,0.0,0,0,step_limit,20,20,84220,99,0,0.0253848,True,True,20
+28,6723,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,4,6,6239,475,80,0.0024417,True,True,4
+28,6723,CSEM Full,,0.0,0,0,step_limit,20,20,12400,99,0,0.0038388,True,True,20
+29,2318,No Memory,0.8333333333333334,0.8333333333333334,1,0,official_terminal,3,3,1617,30,0,0.0005211,True,True,0
+29,2318,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,4,4,2395,34,0,0.0007593,True,True,4
+29,2318,Trajectory Memory,0.8333333333333334,0.8333333333333334,1,0,official_terminal,3,3,6989,31,0,0.0021339,True,True,3
+29,2318,ReasoningBank-Adapted,0.8333333333333334,0.8333333333333334,1,0,official_terminal,3,5,5352,402,80,0.002088,True,True,3
+29,2318,CSEM Full,1.0,1.0,1,1,official_terminal,4,4,2443,34,0,0.0007737,True,True,4
+30,3121,No Memory,1.0,1.0,1,1,official_terminal,8,8,4812,53,0,0.0015072,True,True,0
+30,3121,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,3212,43,0,0.0010152,True,True,5
+30,3121,Trajectory Memory,,0.0,0,0,step_limit,20,20,68092,101,0,0.0205488,True,True,20
+30,3121,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,19,21,30826,569,88,0.0099306,True,True,19
+30,3121,CSEM Full,1.0,1.0,1,1,official_terminal,18,18,12523,95,0,0.0038709,True,True,18
+31,3976,No Memory,,0.0,0,0,step_limit,20,20,12516,132,0,0.0039132,True,True,0
+31,3976,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,17642,158,0,0.0054822,True,True,20
+31,3976,Trajectory Memory,,0.0,0,0,step_limit,20,20,69135,106,0,0.0208677,True,True,20
+31,3976,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,5,6,7311,160,52,0.0023853,True,True,5
+31,3976,CSEM Full,,0.0,0,0,step_limit,20,20,13998,132,0,0.0043578,True,True,20
+32,3736,No Memory,,0.0,0,0,step_limit,20,20,11991,142,0,0.0037677,True,True,0
+32,3736,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,14702,140,0,0.0045786,True,True,20
+32,3736,Trajectory Memory,,0.0,0,0,step_limit,20,20,64264,101,0,0.0194004,True,True,20
+32,3736,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,36910,608,104,0.0118026,True,True,20
+32,3736,CSEM Full,,0.0,0,0,step_limit,20,20,12326,121,0,0.003843,True,True,20
+33,1196,No Memory,,0.0,0,0,step_limit,20,20,18111,106,0,0.0055605,True,True,0
+33,1196,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,15509,132,0,0.0048111,True,True,20
+33,1196,Trajectory Memory,,0.0,0,0,step_limit,20,20,100035,106,0,0.0301377,True,True,20
+33,1196,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,43345,681,118,0.0138207,True,True,20
+33,1196,CSEM Full,,0.0,0,0,step_limit,20,20,10441,105,0,0.0032583,True,True,20
+34,1171,No Memory,,0.0,0,0,step_limit,20,20,8607,109,0,0.0027129,True,True,0
+34,1171,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9787,109,0,0.0030669,True,True,20
+34,1171,Trajectory Memory,,0.0,0,0,step_limit,20,20,13451,110,0,0.0041673,True,True,20
+34,1171,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,2,3,2057,302,65,0.0009795,True,True,2
+34,1171,CSEM Full,,0.0,0,0,step_limit,20,20,10327,109,0,0.0032289,True,True,20
+35,4538,No Memory,,0.0,0,0,step_limit,20,20,8244,98,0,0.0025908,True,True,0
+35,4538,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9411,100,0,0.0029433,True,True,20
+35,4538,Trajectory Memory,,0.0,0,0,step_limit,20,20,97080,102,0,0.0292464,True,True,20
+35,4538,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,43777,590,104,0.0138411,True,True,20
+35,4538,CSEM Full,,0.0,0,0,step_limit,20,20,9951,100,0,0.0031053,True,True,20
+36,485,No Memory,1.0,1.0,1,1,official_terminal,18,18,10829,91,0,0.0033579,True,True,0
+36,485,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,14,14,9227,75,0,0.0028581,True,True,14
+36,485,Trajectory Memory,,0.0,0,0,step_limit,20,20,16883,99,0,0.0051837,True,True,20
+36,485,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,29916,736,52,0.009858,True,True,20
+36,485,CSEM Full,,0.0,0,0,step_limit,20,20,9765,99,0,0.0030483,True,True,20
+37,4002,No Memory,1.0,1.0,1,1,official_terminal,5,5,3079,48,0,0.0009813,True,True,0
+37,4002,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,3449,48,0,0.0010923,True,True,5
+37,4002,Trajectory Memory,,0.0,0,0,step_limit,20,20,101094,107,0,0.0304566,True,True,20
+37,4002,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,7,9,11854,637,124,0.0043206,True,True,7
+37,4002,CSEM Full,1.0,1.0,1,1,official_terminal,7,7,4915,56,0,0.0015417,True,True,7
+38,1760,No Memory,0.8333333333333334,0.8333333333333334,1,0,official_terminal,5,5,2559,39,0,0.0008145,True,True,0
+38,1760,Basic Strategy Memory,0.8333333333333334,0.8333333333333334,1,0,official_terminal,6,6,3854,46,0,0.0012114,True,True,6
+38,1760,Trajectory Memory,0.8333333333333334,0.8333333333333334,1,0,official_terminal,6,6,9516,44,0,0.0029076,True,True,6
+38,1760,ReasoningBank-Adapted,0.8333333333333334,0.8333333333333334,1,0,official_terminal,6,7,8176,157,47,0.0026412,True,True,6
+38,1760,CSEM Full,0.8333333333333334,0.8333333333333334,1,0,official_terminal,6,6,3986,46,0,0.001251,True,True,6
+39,3314,No Memory,,0.0,0,0,step_limit,20,20,15244,159,0,0.004764,True,True,0
+39,3314,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,13192,134,0,0.0041184,True,True,20
+39,3314,Trajectory Memory,,0.0,0,0,step_limit,20,20,13407,107,0,0.0041505,True,True,20
+39,3314,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,4,6,6001,586,62,0.0025035,True,True,4
+39,3314,CSEM Full,,0.0,0,0,step_limit,20,20,15675,161,0,0.0048957,True,True,20
+40,2839,No Memory,0.4444444444444444,0.4444444444444444,1,0,official_terminal,4,4,2117,44,0,0.0006879,True,True,0
+40,2839,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,11013,109,0,0.0034347,True,True,20
+40,2839,Trajectory Memory,,0.0,0,0,step_limit,20,20,98357,110,0,0.0296391,True,True,20
+40,2839,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,25898,726,118,0.0086406,True,True,20
+40,2839,CSEM Full,,0.0,0,0,step_limit,20,20,11257,110,0,0.0035091,True,True,20
+41,3674,No Memory,1.0,1.0,1,1,official_terminal,14,14,8010,72,0,0.0024894,True,True,0
+41,3674,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,6,6,3836,43,0,0.0012024,True,True,6
+41,3674,Trajectory Memory,,0.0,0,0,step_limit,20,20,67191,97,0,0.0202737,True,True,20
+41,3674,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,12,14,16936,624,74,0.0058296,True,True,12
+41,3674,CSEM Full,,0.0,0,0,step_limit,20,20,13100,97,0,0.0040464,True,True,20
+42,4824,No Memory,,0.0,0,0,step_limit,20,20,8016,93,0,0.0025164,True,True,0
+42,4824,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,9296,93,0,0.0029004,True,True,20
+42,4824,Trajectory Memory,0.25,0.25,1,0,official_terminal,18,18,42094,150,0,0.0128082,True,True,18
+42,4824,ReasoningBank-Adapted,0.05,0.05,1,0,official_terminal,3,5,5145,538,35,0.0021891,True,True,3
+42,4824,CSEM Full,,0.0,0,0,step_limit,20,20,9743,89,0,0.0030297,True,True,20
+43,4398,No Memory,1.0,1.0,1,1,official_terminal,5,5,2665,41,0,0.0008487,True,True,0
+43,4398,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,2960,41,0,0.0009372,True,True,5
+43,4398,Trajectory Memory,,0.0,0,0,step_limit,20,20,87049,102,0,0.0262371,True,True,20
+43,4398,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,5,6,6423,123,55,0.0020745,True,True,5
+43,4398,CSEM Full,1.0,1.0,1,1,official_terminal,5,5,3095,41,0,0.0009777,True,True,5
+44,3937,No Memory,,0.0,0,0,step_limit,20,20,8523,101,0,0.0026781,True,True,0
+44,3937,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,11269,122,0,0.0035271,True,True,20
+44,3937,Trajectory Memory,,0.0,0,0,step_limit,20,20,82067,102,0,0.0247425,True,True,20
+44,3937,ReasoningBank-Adapted,,0.0,0,0,actor_output_invalid,2,3,2304,203,42,0.0009348,True,True,2
+44,3937,CSEM Full,,0.0,0,0,step_limit,20,20,16254,144,0,0.005049,True,True,20
+45,101,No Memory,,0.0,0,0,step_limit,20,20,8401,93,0,0.0026319,True,True,0
+45,101,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,14577,121,0,0.0045183,True,True,20
+45,101,Trajectory Memory,,0.0,0,0,step_limit,20,20,84230,94,0,0.0253818,True,True,20
+45,101,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,35792,569,84,0.0114204,True,True,20
+45,101,CSEM Full,,0.0,0,0,step_limit,20,20,13860,106,0,0.0042852,True,True,20
+46,9,No Memory,,0.0,0,0,step_limit,20,20,8253,103,0,0.0025995,True,True,0
+46,9,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,17905,103,0,0.0054951,True,True,20
+46,9,Trajectory Memory,,0.0,0,0,step_limit,20,20,67603,103,0,0.0204045,True,True,20
+46,9,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,29565,654,114,0.0096543,True,True,20
+46,9,CSEM Full,,0.0,0,0,step_limit,20,20,9973,103,0,0.0031155,True,True,20
+47,4405,No Memory,1.0,1.0,1,1,official_terminal,5,5,2882,40,0,0.0009126,True,True,0
+47,4405,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,13198,100,0,0.0040794,True,True,20
+47,4405,Trajectory Memory,,0.0,0,0,step_limit,20,20,100596,98,0,0.0302964,True,True,20
+47,4405,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,8,9,10365,179,47,0.0033243,True,True,8
+47,4405,CSEM Full,1.0,1.0,1,1,official_terminal,5,5,3312,40,0,0.0010416,True,True,5
+48,4544,No Memory,0.8,0.8,1,0,official_terminal,5,5,2570,31,0,0.0008082,True,True,0
+48,4544,Basic Strategy Memory,1.0,1.0,1,1,official_terminal,5,5,2868,32,0,0.0008988,True,True,5
+48,4544,Trajectory Memory,1.0,1.0,1,1,official_terminal,8,8,34730,44,0,0.0104718,True,True,8
+48,4544,ReasoningBank-Adapted,1.0,1.0,1,1,official_terminal,5,7,7849,379,70,0.0028095,True,True,5
+48,4544,CSEM Full,1.0,1.0,1,1,official_terminal,7,7,4119,40,0,0.0012837,True,True,7
+49,272,No Memory,,0.0,0,0,step_limit,20,20,8193,98,0,0.0025755,True,True,0
+49,272,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,10982,98,0,0.0034122,True,True,20
+49,272,Trajectory Memory,,0.0,0,0,step_limit,20,20,98326,99,0,0.0296166,True,True,20
+49,272,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,25264,596,92,0.0082944,True,True,20
+49,272,CSEM Full,,0.0,0,0,step_limit,20,20,9913,98,0,0.0030915,True,True,20
+50,3523,No Memory,1.0,1.0,1,1,official_terminal,7,7,3738,54,0,0.0011862,True,True,0
+50,3523,Basic Strategy Memory,,0.0,0,0,step_limit,20,20,11773,107,0,0.0036603,True,True,20
+50,3523,Trajectory Memory,,0.0,0,0,step_limit,20,20,84099,107,0,0.0253581,True,True,20
+50,3523,ReasoningBank-Adapted,,0.0,0,0,step_limit,20,22,25694,628,94,0.0084618,True,True,20
+50,3523,CSEM Full,,0.0,0,0,step_limit,20,20,12255,107,0,0.0038049,True,True,20

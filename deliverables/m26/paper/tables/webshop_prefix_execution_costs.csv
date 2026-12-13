@@ -1,0 +1,26 @@
+label,arm,scope,requests,input_tokens,output_tokens,cost_usd
+Incomplete Formal Run / Matched-prefix Analysis,No Memory,matched_prefix,196,90885,1168,0.0286671
+Incomplete Formal Run / Matched-prefix Analysis,No Memory,later_completed,45,23736,279,0.0074556
+Incomplete Formal Run / Matched-prefix Analysis,No Memory,interrupted,19,8959,146,0.0028629
+Incomplete Formal Run / Matched-prefix Analysis,No Memory,all_execution,260,123580,1593,0.0389856
+Incomplete Formal Run / Matched-prefix Analysis,Basic Strategy Memory,matched_prefix,203,103615,1128,0.0324381
+Incomplete Formal Run / Matched-prefix Analysis,Basic Strategy Memory,later_completed,65,34167,405,0.0107361
+Incomplete Formal Run / Matched-prefix Analysis,Basic Strategy Memory,interrupted,4,3349,40,0.0010527
+Incomplete Formal Run / Matched-prefix Analysis,Basic Strategy Memory,all_execution,272,141131,1573,0.0442269
+Incomplete Formal Run / Matched-prefix Analysis,Trajectory Memory,matched_prefix,271,928056,1420,0.2801208
+Incomplete Formal Run / Matched-prefix Analysis,Trajectory Memory,later_completed,0,0,0,0
+Incomplete Formal Run / Matched-prefix Analysis,Trajectory Memory,interrupted,7,36843,47,0.0111093
+Incomplete Formal Run / Matched-prefix Analysis,Trajectory Memory,all_execution,278,964899,1467,0.2912301
+Incomplete Formal Run / Matched-prefix Analysis,ReasoningBank-Adapted,matched_prefix,253,306471,7526,0.1009725
+Incomplete Formal Run / Matched-prefix Analysis,ReasoningBank-Adapted,later_completed,29,50167,1353,0.0166737
+Incomplete Formal Run / Matched-prefix Analysis,ReasoningBank-Adapted,interrupted,22,44768,775,0.0143604
+Incomplete Formal Run / Matched-prefix Analysis,ReasoningBank-Adapted,all_execution,304,401406,9654,0.1320066
+Incomplete Formal Run / Matched-prefix Analysis,CSEM Full,matched_prefix,220,139225,1210,0.0432195
+Incomplete Formal Run / Matched-prefix Analysis,CSEM Full,later_completed,71,49775,526,0.0155637
+Incomplete Formal Run / Matched-prefix Analysis,CSEM Full,interrupted,12,14039,66,0.0042909
+Incomplete Formal Run / Matched-prefix Analysis,CSEM Full,all_execution,303,203039,1802,0.0630741
+Incomplete Formal Run / Matched-prefix Analysis,ALL,matched_prefix,1143,1568252,12452,0.4854180
+Incomplete Formal Run / Matched-prefix Analysis,ALL,later_completed,210,157845,2563,0.0504291
+Incomplete Formal Run / Matched-prefix Analysis,ALL,interrupted,64,107958,1074,0.0336762
+Incomplete Formal Run / Matched-prefix Analysis,ALL,all_execution,1417,1834055,16089,0.5695233
+Incomplete Formal Run / Matched-prefix Analysis,ALL,historical_unknown_reserve,0,0,0,0.0027069

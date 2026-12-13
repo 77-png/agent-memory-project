@@ -1,0 +1,76 @@
+label,task_order,goal_index,arm,reward,exact_success,covered,termination,requests,input_tokens,output_tokens,cost_usd,local_embedding_input_tokens
+Incomplete Formal Run / Matched-prefix Analysis,1,2524,No Memory,,0,0,step_limit,20,8672,109,0.0027324,0
+Incomplete Formal Run / Matched-prefix Analysis,1,2524,Basic Strategy Memory,,0,0,step_limit,20,8672,109,0.0027324,0
+Incomplete Formal Run / Matched-prefix Analysis,1,2524,Trajectory Memory,,0,0,step_limit,20,8672,109,0.0027324,0
+Incomplete Formal Run / Matched-prefix Analysis,1,2524,ReasoningBank-Adapted,,0,0,step_limit,22,18108,630,0.0061884,0
+Incomplete Formal Run / Matched-prefix Analysis,1,2524,CSEM Full,,0,0,step_limit,20,8672,109,0.0027324,0
+Incomplete Formal Run / Matched-prefix Analysis,2,2376,No Memory,1.0,1,1,official_terminal,4,1731,27,0.0005517,0
+Incomplete Formal Run / Matched-prefix Analysis,2,2376,Basic Strategy Memory,1.0,1,1,official_terminal,4,1824,26,0.0005784,0
+Incomplete Formal Run / Matched-prefix Analysis,2,2376,Trajectory Memory,1.0,1,1,official_terminal,4,1731,27,0.0005517,0
+Incomplete Formal Run / Matched-prefix Analysis,2,2376,ReasoningBank-Adapted,1.0,1,1,official_terminal,6,4031,420,0.0017133,31
+Incomplete Formal Run / Matched-prefix Analysis,2,2376,CSEM Full,1.0,1,1,official_terminal,4,1731,27,0.0005517,0
+Incomplete Formal Run / Matched-prefix Analysis,3,1598,No Memory,0.8,0,1,official_terminal,7,3561,41,0.0011175,0
+Incomplete Formal Run / Matched-prefix Analysis,3,1598,Basic Strategy Memory,0.8,0,1,official_terminal,8,4533,51,0.0014211,0
+Incomplete Formal Run / Matched-prefix Analysis,3,1598,Trajectory Memory,,0,0,step_limit,20,32780,95,0.009948,0
+Incomplete Formal Run / Matched-prefix Analysis,3,1598,ReasoningBank-Adapted,,0,0,step_limit,22,25455,584,0.0083373,43
+Incomplete Formal Run / Matched-prefix Analysis,3,1598,CSEM Full,,0,0,step_limit,20,11577,99,0.0035919,0
+Incomplete Formal Run / Matched-prefix Analysis,4,376,No Memory,,0,0,step_limit,20,8247,129,0.0026289,0
+Incomplete Formal Run / Matched-prefix Analysis,4,376,Basic Strategy Memory,,0,0,step_limit,20,9480,105,0.00297,0
+Incomplete Formal Run / Matched-prefix Analysis,4,376,Trajectory Memory,,0,0,step_limit,20,31220,105,0.009492,0
+Incomplete Formal Run / Matched-prefix Analysis,4,376,ReasoningBank-Adapted,,0,0,step_limit,22,34267,592,0.0109905,48
+Incomplete Formal Run / Matched-prefix Analysis,4,376,CSEM Full,,0,0,step_limit,20,10020,105,0.003132,0
+Incomplete Formal Run / Matched-prefix Analysis,5,4080,No Memory,1.0,1,1,official_terminal,5,2751,40,0.0008733,0
+Incomplete Formal Run / Matched-prefix Analysis,5,4080,Basic Strategy Memory,1.0,1,1,official_terminal,8,4821,52,0.0015087,0
+Incomplete Formal Run / Matched-prefix Analysis,5,4080,Trajectory Memory,,0,0,step_limit,20,33629,101,0.0102099,0
+Incomplete Formal Run / Matched-prefix Analysis,5,4080,ReasoningBank-Adapted,,0,0,step_limit,22,26643,649,0.0087717,98
+Incomplete Formal Run / Matched-prefix Analysis,5,4080,CSEM Full,1.0,1,1,official_terminal,15,9349,80,0.0029007,0
+Incomplete Formal Run / Matched-prefix Analysis,6,2368,No Memory,,0,0,step_limit,20,8291,99,0.0026061,0
+Incomplete Formal Run / Matched-prefix Analysis,6,2368,Basic Strategy Memory,,0,0,step_limit,20,9471,99,0.0029601,0
+Incomplete Formal Run / Matched-prefix Analysis,6,2368,Trajectory Memory,1.0,1,1,official_terminal,19,30677,96,0.0093183,0
+Incomplete Formal Run / Matched-prefix Analysis,6,2368,ReasoningBank-Adapted,1.0,1,1,official_terminal,9,9621,166,0.0030855,48
+Incomplete Formal Run / Matched-prefix Analysis,6,2368,CSEM Full,,0,0,step_limit,20,13536,122,0.0042072,0
+Incomplete Formal Run / Matched-prefix Analysis,7,5280,No Memory,,0,0,step_limit,20,8272,99,0.0026004,0
+Incomplete Formal Run / Matched-prefix Analysis,7,5280,Basic Strategy Memory,,0,0,step_limit,20,9452,99,0.0029544,0
+Incomplete Formal Run / Matched-prefix Analysis,7,5280,Trajectory Memory,,0,0,step_limit,20,114246,100,0.0343938,0
+Incomplete Formal Run / Matched-prefix Analysis,7,5280,ReasoningBank-Adapted,,0,0,step_limit,22,26825,547,0.0087039,51
+Incomplete Formal Run / Matched-prefix Analysis,7,5280,CSEM Full,,0,0,step_limit,20,9992,99,0.0031164,0
+Incomplete Formal Run / Matched-prefix Analysis,8,2460,No Memory,0.3333333333333333,0,1,official_terminal,4,2151,30,0.0006813,0
+Incomplete Formal Run / Matched-prefix Analysis,8,2460,Basic Strategy Memory,,0,0,step_limit,20,9139,96,0.0028569,0
+Incomplete Formal Run / Matched-prefix Analysis,8,2460,Trajectory Memory,,0,0,step_limit,20,101736,97,0.0306372,0
+Incomplete Formal Run / Matched-prefix Analysis,8,2460,ReasoningBank-Adapted,0.3333333333333333,0,1,official_terminal,6,6526,131,0.002115,43
+Incomplete Formal Run / Matched-prefix Analysis,8,2460,CSEM Full,1.0,1,1,official_terminal,7,4995,44,0.0015513,0
+Incomplete Formal Run / Matched-prefix Analysis,9,3116,No Memory,,0,0,step_limit,20,13557,163,0.0042627,0
+Incomplete Formal Run / Matched-prefix Analysis,9,3116,Basic Strategy Memory,1.0,1,1,official_terminal,6,5240,53,0.0016356,0
+Incomplete Formal Run / Matched-prefix Analysis,9,3116,Trajectory Memory,,0,0,step_limit,20,40770,107,0.0123594,0
+Incomplete Formal Run / Matched-prefix Analysis,9,3116,ReasoningBank-Adapted,,0,0,actor_output_invalid,3,2071,249,0.0009201,53
+Incomplete Formal Run / Matched-prefix Analysis,9,3116,CSEM Full,1.0,1,1,official_terminal,8,7426,59,0.0022986,0
+Incomplete Formal Run / Matched-prefix Analysis,10,2424,No Memory,0.6,0,1,official_terminal,5,2719,44,0.0008685,0
+Incomplete Formal Run / Matched-prefix Analysis,10,2424,Basic Strategy Memory,0.6,0,1,official_terminal,5,3010,43,0.0009546,0
+Incomplete Formal Run / Matched-prefix Analysis,10,2424,Trajectory Memory,,0,0,step_limit,20,101104,104,0.030456,0
+Incomplete Formal Run / Matched-prefix Analysis,10,2424,ReasoningBank-Adapted,,0,0,step_limit,22,29145,609,0.0094743,54
+Incomplete Formal Run / Matched-prefix Analysis,10,2424,CSEM Full,0.6,0,1,official_terminal,5,3145,43,0.0009951,0
+Incomplete Formal Run / Matched-prefix Analysis,11,2369,No Memory,,0,0,step_limit,20,8540,108,0.0026916,0
+Incomplete Formal Run / Matched-prefix Analysis,11,2369,Basic Strategy Memory,,0,0,step_limit,20,9720,108,0.0030456,0
+Incomplete Formal Run / Matched-prefix Analysis,11,2369,Trajectory Memory,,0,0,actor_output_invalid,8,41560,85,0.01257,0
+Incomplete Formal Run / Matched-prefix Analysis,11,2369,ReasoningBank-Adapted,,0,0,step_limit,22,27047,632,0.0088725,130
+Incomplete Formal Run / Matched-prefix Analysis,11,2369,CSEM Full,,0,0,step_limit,20,10260,108,0.0032076,0
+Incomplete Formal Run / Matched-prefix Analysis,12,635,No Memory,,0,0,step_limit,20,8664,112,0.0027336,0
+Incomplete Formal Run / Matched-prefix Analysis,12,635,Basic Strategy Memory,,0,0,step_limit,20,9840,111,0.0030852,0
+Incomplete Formal Run / Matched-prefix Analysis,12,635,Trajectory Memory,,0,0,step_limit,20,88975,108,0.0268221,0
+Incomplete Formal Run / Matched-prefix Analysis,12,635,ReasoningBank-Adapted,,0,0,step_limit,22,32253,554,0.0103407,136
+Incomplete Formal Run / Matched-prefix Analysis,12,635,CSEM Full,,0,0,step_limit,20,24793,108,0.0075675,0
+Incomplete Formal Run / Matched-prefix Analysis,13,1868,No Memory,1.0,1,1,official_terminal,7,3487,46,0.0011013,0
+Incomplete Formal Run / Matched-prefix Analysis,13,1868,Basic Strategy Memory,1.0,1,1,official_terminal,7,3904,47,0.0012276,0
+Incomplete Formal Run / Matched-prefix Analysis,13,1868,Trajectory Memory,,0,0,step_limit,20,100504,99,0.03027,0
+Incomplete Formal Run / Matched-prefix Analysis,13,1868,ReasoningBank-Adapted,,0,0,step_limit,22,25232,684,0.0083904,41
+Incomplete Formal Run / Matched-prefix Analysis,13,1868,CSEM Full,1.0,1,1,official_terminal,7,4089,46,0.0012819,0
+Incomplete Formal Run / Matched-prefix Analysis,14,3437,No Memory,1.0,1,1,official_terminal,19,7468,89,0.0023472,0
+Incomplete Formal Run / Matched-prefix Analysis,14,3437,Basic Strategy Memory,1.0,1,1,official_terminal,7,3457,45,0.0010911,0
+Incomplete Formal Run / Matched-prefix Analysis,14,3437,Trajectory Memory,,0,0,step_limit,20,98602,94,0.0296934,0
+Incomplete Formal Run / Matched-prefix Analysis,14,3437,ReasoningBank-Adapted,1.0,1,1,official_terminal,9,8817,536,0.0032883,82
+Incomplete Formal Run / Matched-prefix Analysis,14,3437,CSEM Full,1.0,1,1,official_terminal,14,6822,69,0.0021294,0
+Incomplete Formal Run / Matched-prefix Analysis,15,4518,No Memory,1.0,1,1,official_terminal,5,2774,32,0.0008706,0
+Incomplete Formal Run / Matched-prefix Analysis,15,4518,Basic Strategy Memory,1.0,1,1,official_terminal,18,11052,84,0.0034164,0
+Incomplete Formal Run / Matched-prefix Analysis,15,4518,Trajectory Memory,,0,0,step_limit,20,101850,93,0.0306666,0
+Incomplete Formal Run / Matched-prefix Analysis,15,4518,ReasoningBank-Adapted,,0,0,step_limit,22,30430,543,0.0097806,76
+Incomplete Formal Run / Matched-prefix Analysis,15,4518,CSEM Full,,0,0,step_limit,20,12818,92,0.0039558,0
